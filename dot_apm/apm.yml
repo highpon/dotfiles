@@ -7,6 +7,10 @@ targets:
   - opencode
 dependencies:
   apm:
+    # ── 独自スキル (Custom Skills) ──
+    # プラン作成後の上位モデル反復レビュー (完成プランをより賢いモデルに採点させ、合格基準を満たすまで改善)
+    - path: ./skills/plan-review-loop
+
     # ── エンジニアリング規律 & ワークフロー (Superpowers) ──
     # ソフトウェア開発ライフサイクル総合フレームワーク (計画、TDD、体系的デバッグ、完了前検証など15スキル + SessionStartフック)
     - obra/superpowers
