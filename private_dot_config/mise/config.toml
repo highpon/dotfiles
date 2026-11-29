@@ -11,6 +11,7 @@
 "aqua:modem-dev/hunk" = "0.25.0"
 "aqua:rossmacarthur/sheldon" = "0.8.5"
 "aqua:tailscale/tailscale" = "1.104.7"
+"npm:@earendil-works/pi-coding-agent" = "1.7.0"
 apm = "0.38.0"
 fzf = "0.75.0"
 github-cli = "2.105.0"
