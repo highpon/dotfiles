@@ -1,10 +1,10 @@
 # Versions are pinned so Renovate can open update PRs.
 [tools]
-"aqua:anomalyco/opencode" = "2.3.2"
-"aqua:anthropics/claude-code" = "2.1.330"
+"aqua:anomalyco/opencode" = "2.4.3"
+"aqua:anthropics/claude-code" = "2.1.332"
 "aqua:commercialhaskell/stack" = "3.11.1"
-"aqua:d2lang/d2" = "0.9.0"
-"aqua:google-antigravity/antigravity-cli" = "1.5.14"
+"aqua:d2lang/d2" = "0.10.0"
+"aqua:google-antigravity/antigravity-cli" = "1.5.20"
 "aqua:haskell/ghcup-hs" = "0.2.6.2"
 "aqua:herdrdev/herdr" = "0.9.5"
 "aqua:bitwarden/clients" = "2026.9.0"
@@ -12,23 +12,23 @@
 "aqua:rossmacarthur/sheldon" = "0.8.5"
 "aqua:tailscale/tailscale" = "1.104.7"
 "npm:@earendil-works/pi-coding-agent" = "1.7.0"
-apm = "0.38.0"
+apm = "0.39.1"
 fzf = "0.75.0"
-github-cli = "2.105.0"
+github-cli = "2.106.0"
 go = "1.27.4"
 jq = "1.8.2"
 kind = "0.33.0"
 krew = "0.5.0"
-kubectl = "1.37.2"
+kubectl = "1.37.3"
 neovim = "0.12.6"
 node = "26.13.1"
-opentofu = "1.13.9"
-rust = "1.100.0"
+opentofu = "1.13.10"
+rust = "1.100.1"
 
 # Orca desktop app (https://github.com/stablyai/orca).
 # Linux uses the AppImage; macOS uses the .app bundle from the zip.
 [tools."github:stablyai/orca"]
-version = "1.4.271"
+version = "1.4.283"
 
 [tools."github:stablyai/orca".platforms]
 linux-x64 = { asset_pattern = "orca-linux.AppImage", bin = "orca" }
