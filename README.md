@@ -80,8 +80,10 @@ major updates get their own PR. Run `chezmoi update` to pull and install them.
 
 ### 5. AI coding tools
 
-- **Claude Code** and **OpenCode** are installed by mise (see step 3).
+- **Claude Code**, **OpenCode**, and **Pi** are installed by mise (see step 3).
 - `~/.config/opencode/opencode.json` is managed as a normal file.
+- `~/.pi/agent/settings.json` is managed in `private_dot_pi/agent/settings.json`.
+  Pi credentials (`~/.pi/agent/auth.json`) are not managed or stored in this repo.
 - `~/.claude/settings.json` is not overwritten. Other tools (e.g. Orca) write
   hooks into it, so `dot_claude/modify_settings.json` only merges the keys it
   sets (`theme`, `env.DISABLE_AUTOUPDATER`) and leaves the rest as is.
