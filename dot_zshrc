@@ -21,7 +21,7 @@ eval "$(sheldon source)"
 
 # history
 # Save history only for interactive user shells to prevent corruption from concurrent agent subshells
-if [[ -o interactive ]] && [[ -z "$CLAUDECODE" ]] && [[ -z "$CLAUDE_CODE" ]] && [[ -z "$ANTIGRAVITY_AGENT" ]]; then
+if [[ -o interactive ]] && [[ -z "$ANTIGRAVITY_AGENT" ]]; then
     HISTFILE=$HOME/.zsh-history
     HISTSIZE=100000
     SAVEHIST=1000000
@@ -43,4 +43,3 @@ bindkey '^r' fzf-select-history
 
 alias k="kubectl"
 (( $+commands[kubectl] )) && source <(kubectl completion zsh)
-alias cc="claude --enable-auto-mode"

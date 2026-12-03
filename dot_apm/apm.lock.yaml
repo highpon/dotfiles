@@ -1,6 +1,16 @@
-lockfile_version: '1'
-apm_version: 0.31.0
+lockfile_version: '4'
+apm_version: 0.38.0
+manifest_targets:
+- gemini
+- opencode
 dependencies:
+- repo_url: _local/plan-review-loop
+  name: plan-review-loop
+  version: unknown
+  package_type: claude_skill
+  source: local
+  local_path: ./skills/plan-review-loop
+  content_hash: sha256:6340a1f537d40be37e4d6e385de7e7b1ecae18a51a4419f336d63931c32de7d5
 - repo_url: anthropics/skills
   name: doc-coauthoring
   host: github.com
@@ -20,7 +30,7 @@ dependencies:
     .agents/skills/doc-coauthoring/SKILL.md: sha256:2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4
     .claude/skills/doc-coauthoring/SKILL.md: sha256:2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4
     .config/opencode/skills/doc-coauthoring/SKILL.md: sha256:2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4
-  content_hash: sha256:b964e4c3ffe13f66f76dd7919073e60c7aec622cd8a8363bb36323188100cf8e
+  content_hash: sha256:c5f02f64a32ef7b61092370fd85e142cda7e4dcf429289f422d3c6c1eb3a81e9
 - repo_url: anthropics/skills
   name: frontend-design
   host: github.com
@@ -46,7 +56,7 @@ dependencies:
     .claude/skills/frontend-design/SKILL.md: sha256:d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3
     .config/opencode/skills/frontend-design/LICENSE.txt: sha256:0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
     .config/opencode/skills/frontend-design/SKILL.md: sha256:d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3
-  content_hash: sha256:89496d5dd00f4810205f351759594fc2742bf8eea85a2f2b2d1de59f4bd91576
+  content_hash: sha256:d43ace63d22e3502ab5c53b63138dafd0431ed5fd2fa63320285c8167ab27de6
 - repo_url: anthropics/skills
   name: mcp-builder
   host: github.com
@@ -120,7 +130,7 @@ dependencies:
     .config/opencode/skills/mcp-builder/scripts/evaluation.py: sha256:49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7
     .config/opencode/skills/mcp-builder/scripts/example_evaluation.xml: sha256:9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a
     .config/opencode/skills/mcp-builder/scripts/requirements.txt: sha256:d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7
-  content_hash: sha256:09dbc5304106f99933581f90b5181657a3f1981c7adddf1880fb8eaf2e357378
+  content_hash: sha256:80cb808ff091844da53b1b34d334ff0f5de6b30dd61fae497d0f749bb0f36148
 - repo_url: anthropics/skills
   name: pdf
   host: github.com
@@ -206,7 +216,7 @@ dependencies:
     .config/opencode/skills/pdf/scripts/extract_form_structure.py: sha256:6814e3fe8f78c2b16d766c132b5a727ff7a31b71d76a7d46bd6e40fe50bc97c5
     .config/opencode/skills/pdf/scripts/fill_fillable_fields.py: sha256:d140872c2e92e41b1e05370ae8d270c5b7f5ebdf55d9905f03bc974a9c708ff5
     .config/opencode/skills/pdf/scripts/fill_pdf_form_with_annotations.py: sha256:8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd
-  content_hash: sha256:69e2ac9eb2bbe2881df26acc53b46b39a15cfda206f5357e5f9c83feb0fadcc7
+  content_hash: sha256:f0d540e3edc710593a7c4a3e1fc91364b20f2f77ebde89c0e3cb66a05aaa3170
 - repo_url: anthropics/skills
   name: skill-creator
   host: github.com
@@ -328,7 +338,7 @@ dependencies:
     .config/opencode/skills/skill-creator/scripts/run_eval.py: sha256:43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f
     .config/opencode/skills/skill-creator/scripts/run_loop.py: sha256:7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21
     .config/opencode/skills/skill-creator/scripts/utils.py: sha256:3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1
-  content_hash: sha256:b2bfe91d69ca99994c0566baede889e7d2b9bb8791c6b6106c5d387392f717f6
+  content_hash: sha256:412558e2d4103a965f8bd319273797a4787f1d4635c2b16f1df0d77d7e0680f4
 - repo_url: anthropics/skills
   name: webapp-testing
   host: github.com
@@ -378,7 +388,7 @@ dependencies:
     .config/opencode/skills/webapp-testing/examples/element_discovery.py: sha256:d63c89604a22f8845d724e95dda45db49b1bf57c25ce0a83afbb7b8da3d402f0
     .config/opencode/skills/webapp-testing/examples/static_html_automation.py: sha256:9d533aafb875ee3ab8b8ebf8f5b9003ac8d999da3d09b285cce252e623140064
     .config/opencode/skills/webapp-testing/scripts/with_server.py: sha256:b0dcf4918935b795f4eda9821579b9902119235ff4447f687a30286e7d0925fd
-  content_hash: sha256:8320d78c856340fa2f09a3ffb79b91de9427945abc18d36b6d7e9204120dad0a
+  content_hash: sha256:3ded4688bd2037c39fe7f604a7e0ae8abac53fd95861e6b3c829baad25b29482
 - repo_url: github/awesome-copilot
   name: review-and-refactor
   host: github.com
@@ -398,7 +408,11 @@ dependencies:
     .agents/skills/review-and-refactor/SKILL.md: sha256:95b48ed4b137777ddc87b77cb0873ed7f485141a517825e71af1a984cf5a6cd6
     .claude/skills/review-and-refactor/SKILL.md: sha256:95b48ed4b137777ddc87b77cb0873ed7f485141a517825e71af1a984cf5a6cd6
     .config/opencode/skills/review-and-refactor/SKILL.md: sha256:95b48ed4b137777ddc87b77cb0873ed7f485141a517825e71af1a984cf5a6cd6
-  content_hash: sha256:9236d06a1500089ddb46975b866e9a63478e502afe7095b1980c618678a7c7fe
+  content_hash: sha256:7bc21b86c2164465a18912a267bf6893e2c72604b3cebfe9c14d61c580a49073
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
 - repo_url: jetbrains/go-modern-guidelines
   materialization_repo_url: JetBrains/go-modern-guidelines
   name: use-modern-go
@@ -437,7 +451,11 @@ dependencies:
     .config/opencode/skills/use-modern-go/scripts/VERSION: sha256:588f5d8e92b8639ca0f92b568a7f881a32531a06112de4bb7705f4fbeede5ae5
     .config/opencode/skills/use-modern-go/scripts/run-tool.ps1: sha256:7bd7bd8c8394e9cdbd290251b143e54639e527d52a1099135f1ba91edb5a677b
     .config/opencode/skills/use-modern-go/scripts/run-tool.sh: sha256:a593b2484834fc7d068e7cbe1a09f92b149ed61b9a07556ea50790d95f50a25b
-  content_hash: sha256:9e514c17fc029a02870ff7d3a8157368d617bd2d43eb869e4b70d487ceab43cd
+  content_hash: sha256:538018e2f675eb267af7dc59ae800dd5ab41c264b6dbafa71a2e5561845bc34b
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:304264c63c5fb4cf3bc22746f1fd8958fc34f69cf1a389f7c7b2182985691bfd
 - repo_url: mattpocock/skills
   name: diagnosing-bugs
   host: github.com
@@ -469,7 +487,11 @@ dependencies:
     .config/opencode/skills/diagnosing-bugs/SKILL.md: sha256:77f3cf31bc99b2f49af943222526531fcc9fc41d047626d3640e875e85af3e84
     .config/opencode/skills/diagnosing-bugs/agents/openai.yaml: sha256:3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b
     .config/opencode/skills/diagnosing-bugs/scripts/hitl-loop.template.sh: sha256:35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503
-  content_hash: sha256:251e085e9d789c31d8b526929e62f57f668a21c2cc0d7bf185f0fba591a8ac60
+  content_hash: sha256:0a608ef806acf06e874d29d2cfbb5508027ef8170bc05f6b8d9e1ef240b5f879
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
 - repo_url: mattpocock/skills
   name: grill-with-docs
   host: github.com
@@ -495,7 +517,11 @@ dependencies:
     .claude/skills/grill-with-docs/agents/openai.yaml: sha256:94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9
     .config/opencode/skills/grill-with-docs/SKILL.md: sha256:7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe
     .config/opencode/skills/grill-with-docs/agents/openai.yaml: sha256:94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9
-  content_hash: sha256:9e8f732b806727978f1ad8d2fb9ce4467da68f7482d63c4bb5a73f2b1a0c797c
+  content_hash: sha256:8973c3d9463fc9dd708adc36a0f97b01aab4ae7d6a0217c2aa0f0a7ef206b83c
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
 - repo_url: mattpocock/skills
   name: tdd
   host: github.com
@@ -533,13 +559,17 @@ dependencies:
     .config/opencode/skills/tdd/agents/openai.yaml: sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b
     .config/opencode/skills/tdd/mocking.md: sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef
     .config/opencode/skills/tdd/tests.md: sha256:859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a
-  content_hash: sha256:640e03b03610a0cd793a9474f41715802e1a5ba439681c970b03ba7b190cd817
+  content_hash: sha256:54e51060ae5a774b3f82d887e5faf881c96c9b07e42047559412338f2a1eecba
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
 - repo_url: obra/superpowers
   name: superpowers
   host: github.com
   resolved_commit: 8ca22dba9a94f28898bbce59f2537ff4d87c747d
   version: 6.4.2
-  package_type: skill_bundle
+  package_type: marketplace_plugin
   deployed_files:
   - .agents/skills/brainstorming
   - .agents/skills/brainstorming/SKILL.md
@@ -1039,8 +1069,99 @@ dependencies:
     .config/opencode/skills/writing-skills/testing-skills-with-subagents.md: sha256:c711346852c911b24a84aa161e0cff06a4cd7f4e2fa9e9c0a266cead5afcbade
     .gemini/hooks/superpowers/hooks/run-hook.cmd: sha256:d3d9c6199678dab2858e60509dde5e7414f13c2a2b5e48a38b1d368b6e1d6abb
     .gemini/hooks/superpowers/hooks/session-start: sha256:5e92229e49d7cff5e0355ab84b0bceb0d27d53c565b33210132ce6e413ee9665
-  content_hash: sha256:7e60c3ec033ee4ee9ee3ba40fbb16d62f8b483f2276e6f57793ff511b15db54a
+  content_hash: sha256:38c6719d1e0a9b5e3079493255de574e9bdfa501dda3533837589922116d0cf3
   declared_license: MIT
+  carried_licenses:
+  - path: .apm/skills/brainstorming/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/diagnosing-superpowers/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/dispatching-parallel-agents/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/executing-plans/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/finishing-a-development-branch/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/receiving-code-review/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/requesting-code-review/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/subagent-driven-development/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/systematic-debugging/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/test-driven-development/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/using-git-worktrees/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/using-superpowers/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/verification-before-completion/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/writing-plans/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: .apm/skills/writing-skills/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/brainstorming/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/diagnosing-superpowers/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/dispatching-parallel-agents/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/executing-plans/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/finishing-a-development-branch/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/receiving-code-review/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/requesting-code-review/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/subagent-driven-development/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/systematic-debugging/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/test-driven-development/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/using-git-worktrees/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/using-superpowers/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/verification-before-completion/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/writing-plans/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+  - path: skills/writing-skills/LICENSE
+    source: LICENSE
+    hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
 deployments:
 - kind: project-relative
   target: claude

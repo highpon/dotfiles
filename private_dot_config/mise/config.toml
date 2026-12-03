@@ -1,7 +1,6 @@
 # Versions are pinned so Renovate can open update PRs.
 [tools]
 "aqua:anomalyco/opencode" = "2.4.3"
-"aqua:anthropics/claude-code" = "2.1.332"
 "aqua:commercialhaskell/stack" = "3.11.1"
 "aqua:d2lang/d2" = "0.10.0"
 "aqua:google-antigravity/antigravity-cli" = "1.5.20"

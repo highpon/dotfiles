@@ -2,7 +2,6 @@ name: user-skills
 version: 1.0.0
 description: Global AI agent skills managed via dotfiles and APM
 targets:
-  - claude
   - gemini
   - opencode
 dependencies:
