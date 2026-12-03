@@ -11,6 +11,8 @@ dependencies:
     - path: ./skills/plan-review-loop
     # 検証内容ベース実装後の上位モデル反復レビュー (検証要件・テスト先行で実装し、より賢いモデルのコードレビュー合格まで改善)
     - path: ./skills/impl-review-loop
+    # PR テンプレート準拠＋上位モデル反復レビュー後に gh で PR 作成・ブラウザ表示
+    - path: ./skills/pr-create
 
     # ── エンジニアリング規律 & ワークフロー (Superpowers) ──
     # ソフトウェア開発ライフサイクル総合フレームワーク (計画、TDD、体系的デバッグ、完了前検証など15スキル + SessionStartフック)
