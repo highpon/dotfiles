@@ -19,19 +19,32 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
     env:
       GITHUB_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Put the mise config where chezmoi applies it
         run: |
           mkdir -p ~/.config/mise
           cp private_dot_config/mise/config.toml ~/.config/mise/config.toml
 
-      - uses: jdx/mise-action@v5
+      - name: Skip sheldon on Intel macOS
+        if: runner.os == 'macOS' && runner.arch == 'X64'
+        run: |
+          # README documents that sheldon has no Intel Mac binary; Brewfile installs it there.
+          python3 - <<'PY'
+          from pathlib import Path
+
+          config = Path.home() / ".config/mise/config.toml"
+          lines = config.read_text().splitlines()
+          lines = [line for line in lines if not line.startswith('"aqua:rossmacarthur/sheldon" = ')]
+          config.write_text("\n".join(lines) + "\n")
+          PY
+
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
         with:
           install: false
           # A cache hit would skip the downloads this job is meant to check.
@@ -44,19 +57,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-24.04, macos-15]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: jdx/mise-action@v5
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
         with:
           install: false
           cache: false
 
       - name: Fetch every URL in .chezmoiexternal.toml
         run: |
-          urls=$(mise exec chezmoi@latest -- chezmoi execute-template --source "$PWD" < .chezmoiexternal.toml.tmpl |
+          urls=$(mise exec aqua:twpayne/chezmoi@2.74.2 -- chezmoi execute-template --source "$PWD" < .chezmoiexternal.toml.tmpl |
             sed -n 's/^url = "\(.*\)"$/\1/p')
           status=0
           for url in $urls; do
