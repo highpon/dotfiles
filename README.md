@@ -80,15 +80,11 @@ major updates get their own PR. Run `chezmoi update` to pull and install them.
 
 ### 5. AI coding tools
 
-- **Claude Code**, **OpenCode**, and **Pi** are installed by mise (see step 3).
+- **OpenCode** and **Pi** are installed by mise (see step 3).
 - `~/.config/opencode/opencode.json` is managed as a normal file.
 - `~/.pi/agent/settings.json` is managed in `private_dot_pi/agent/settings.json`.
   Pi credentials (`~/.pi/agent/auth.json`) are not managed or stored in this repo.
-- `~/.claude/settings.json` is not overwritten. Other tools (e.g. Orca) write
-  hooks into it, so `dot_claude/modify_settings.json` only merges the keys it
-  sets (`theme`, `env.DISABLE_AUTOUPDATER`) and leaves the rest as is.
-- Auto-update is disabled in both tools because mise and Renovate handle
-  their versions.
+- OpenCode auto-update is disabled because mise and Renovate manage its version.
 - **Antigravity CLI** (`agy`) is installed by mise. The CLI (`/config`) and the
   Antigravity 2.0 app share `~/.gemini/antigravity-cli/settings.json` and both
   write to it, so `modify_private_settings.json` only merges the keys listed in it
@@ -103,8 +99,8 @@ major updates get their own PR. Run `chezmoi update` to pull and install them.
 - **APM (Agent Package Manager)** is installed by mise (`apm`).
   AI agent skills are declared in `~/.apm/apm.yml` (`dot_apm/apm.yml`) and pinned in
   `dot_apm/apm.lock.yaml`. On `chezmoi apply`, `run_onchange_after_install-skills.sh`
-  runs `apm install -g` to automatically deploy and sync skills across Claude Code
-  (`~/.claude/skills`), Antigravity (`~/.agents/skills`), and OpenCode
+  runs `apm install -g` to automatically deploy and sync skills across
+  Antigravity (`~/.agents/skills`) and OpenCode
   (`~/.config/opencode/skills`).
   - **Default skills**:
     - **Custom skills** (`dot_apm/skills/`): `plan-review-loop` (submits drafted plans to a stronger/smarter model for rubric-scored review and iterates until passing quality gates).

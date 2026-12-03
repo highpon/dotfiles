@@ -66,13 +66,12 @@ Choose the strongest available independent reviewer for your current runtime env
 | Runtime Environment | How to Invoke the Smarter Reviewer |
 |---|---|
 | **Antigravity** | Call `invoke_subagent` with `TypeName: "research"`, `Model: "pro"`, `Role: "Senior Plan Reviewer"`. |
-| **Claude Code** | Call the subagent tool (`Agent` / `Task`) with `model: "opus"` (or the highest reasoning model above your own) in read-only / plan-review mode. |
-| **OpenCode / Copilot CLI / Other Harnesses** | Use the harness's subagent tool targeting the highest-tier reasoning model available (e.g., Opus, GPT-5 Pro, Gemini Pro). |
-| **External CLI / Multi-Agent Fallback** | If native stronger-model subagents are unavailable, invoke an installed frontier CLI in non-interactive read-only mode (e.g., `claude -p --model opus`, `codex`, or an Orca worker via `orchestration`). |
+| **OpenCode / Copilot CLI / Other Harnesses** | Use the harness's subagent tool targeting the highest-tier reasoning model available (e.g., GPT-5 Pro, Gemini Pro). |
+| **External CLI / Multi-Agent Fallback** | If native stronger-model subagents are unavailable, invoke an installed frontier CLI in non-interactive read-only mode (e.g., `codex` or an Orca worker via `orchestration`). |
 
 ### Important Nuances
 
-- **If you are already running on the top-tier model**: Still invoke a **fresh** top-tier subagent (e.g., `Model: "pro"` or `model: "opus"`). A fresh context without drafting history eliminates confirmation bias and acts as an adversarial second pair of eyes. If another frontier model family is easily reachable via CLI/worker and appropriate for the workspace, cross-model review is also welcome.
+- **If you are already running on the top-tier model**: Still invoke a **fresh** top-tier subagent (e.g., `Model: "pro"`). A fresh context without drafting history eliminates confirmation bias and acts as an adversarial second pair of eyes. If another frontier model family is easily reachable via CLI/worker and appropriate for the workspace, cross-model review is also welcome.
 - **If no subagent or external stronger CLI is available**: Do **not** silently skip review or claim a smarter model approved the plan. Explicitly inform the user that a stronger reviewer could not be invoked in this environment, state what was unavailable, and either ask how to proceed or provide a clearly labeled self-audit noting the limitation.
 
 ### Building the Review Packet
