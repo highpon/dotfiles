@@ -13,6 +13,8 @@ dependencies:
     - path: ./skills/impl-review-loop
     # PR テンプレート準拠＋上位モデル反復レビュー後に gh で PR 作成・ブラウザ表示
     - path: ./skills/pr-create
+    # AI のファイル変更作業を .worktrees/<branch> で自動隔離 (事前安全チェック〜.env引継〜並列管理〜後始末まで一貫運用)
+    - path: ./skills/git-worktree-workflow
 
     # ── エンジニアリング規律 & ワークフロー (Superpowers) ──
     # ソフトウェア開発ライフサイクル総合フレームワーク (計画、TDD、体系的デバッグ、完了前検証など15スキル + SessionStartフック)
