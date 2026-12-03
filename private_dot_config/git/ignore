@@ -6,3 +6,6 @@
 *.swp
 *~
 .idea/
+
+# Git worktrees
+.worktrees/
