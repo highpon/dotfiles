@@ -2,14 +2,15 @@
 name: impl-review-loop
 description: >-
   Guides verification-first code implementation followed by an iterative review loop with a
-  smarter/stronger independent model until the code passes quality gates (0 Critical/Major issues,
-  score at least 85/100, and all verification checks passing, up to 3 rounds). Use this skill
-  whenever implementing a non-trivial feature, bugfix, refactoring, migration, or approved plan
-  where verification criteria or tests exist (or should be derived first) — including when the user
-  asks to implement from a plan/spec, build a feature carefully, or verify and review code before
-  finishing (e.g., "検証内容を見て実装", "プランに沿って実装", "implement this plan", "implement
-  with review"). Do not use for planning-only requests (use plan-review-loop), trivial one-line
-  edits, or reviewing someone else's existing PR without implementing changes.
+  smarter/stronger independent model until quality gates pass (0 Critical/Major issues, score at
+  least 85/100, all checks passing, up to 3 rounds). Use whenever writing or changing code in a
+  non-trivial way: new features, bugfixes (including concurrency or regression fixes), refactoring,
+  migrations, or executing an approved plan/spec. It complements — and should be paired with —
+  tdd, systematic-debugging, executing-plans, review-and-refactor, and language-specific skills:
+  those guide how to write or diagnose code, while this skill adds independent stronger-model
+  review and verification before finishing. Trigger on requests like "implement this plan",
+  "fix this bug with tests", "build carefully", "検証内容を見て実装", or "プランに沿って実装".
+  Skip for planning-only requests (use plan-review-loop), read-only PR reviews, or trivial one-line edits.
 ---
 
 # Implementation Review Loop
