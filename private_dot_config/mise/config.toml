@@ -8,7 +8,7 @@
 "aqua:herdrdev/herdr" = "0.9.5"
 "aqua:bitwarden/clients" = "2026.9.0"
 "aqua:modem-dev/hunk" = "0.25.0"
-"aqua:rossmacarthur/sheldon" = "0.8.5"
+"aqua:rossmacarthur/sheldon" = { version = "0.8.5", os = ["linux", "macos/arm64"] }
 "aqua:tailscale/tailscale" = "1.104.7"
 "npm:@earendil-works/pi-coding-agent" = "1.7.0"
 apm = "0.39.1"
