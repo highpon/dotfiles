@@ -1,5 +1,10 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
-  home.packages = [ ];
+  home.packages = with pkgs; [
+    fzf
+    gh
+    jq
+    neovim
+  ];
 }

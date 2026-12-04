@@ -1,5 +1,8 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
-  home.packages = [ ];
+  home.packages = with pkgs; [
+    kind
+    krew
+  ];
 }

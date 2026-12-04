@@ -1,5 +1,7 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
-  home.packages = [ ];
+  home.packages = with pkgs; [
+    opentofu
+  ];
 }

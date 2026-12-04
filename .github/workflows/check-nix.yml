@@ -53,6 +53,7 @@ jobs:
           test -f nix/flake.lock
           git ls-files --error-unmatch nix/flake.lock
           nix flake check --no-update-lock-file ./nix
+          tests/check-nix-profile-packages.sh
           nix build --no-update-lock-file "./nix#homeConfigurations.\"$PROFILE\".activationPackage"
           nix run --no-update-lock-file ./nix#home-manager -- --version
           tests/check-flake-lock-frozen.sh
@@ -98,6 +99,7 @@ jobs:
           test -f nix/flake.lock
           git ls-files --error-unmatch nix/flake.lock
           nix flake check --no-update-lock-file ./nix
+          tests/check-nix-profile-packages.sh
           nix build --no-update-lock-file "./nix#homeConfigurations.\"$PROFILE\".activationPackage"
           nix run --no-update-lock-file ./nix#home-manager -- --version
           tests/check-flake-lock-frozen.sh
@@ -143,6 +145,7 @@ jobs:
           test -f nix/flake.lock
           git ls-files --error-unmatch nix/flake.lock
           nix flake check --no-update-lock-file ./nix
+          tests/check-nix-profile-packages.sh
           nix build --no-update-lock-file "./nix#homeConfigurations.\"$PROFILE\".activationPackage"
           nix run --no-update-lock-file ./nix#home-manager -- --version
           tests/check-flake-lock-frozen.sh
