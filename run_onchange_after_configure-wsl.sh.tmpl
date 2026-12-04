@@ -1,0 +1,47 @@
+{{ if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+#!/bin/sh
+# WSL only: install /etc/wsl.conf and symlink selected Windows editor CLIs
+# into ~/.local/bin so they remain usable with appendWindowsPath = false.
+# wsl.conf hash: {{ include ".chezmoitemplates/wsl.conf" | sha256sum }}
+set -eu
+
+tmp_wsl_conf="$(mktemp)"
+trap 'rm -f "$tmp_wsl_conf"' EXIT
+
+cat << 'EOF' > "$tmp_wsl_conf"
+{{ include ".chezmoitemplates/wsl.conf" -}}
+EOF
+
+wsl_conf_updated=0
+if [ ! -f /etc/wsl.conf ] || ! cmp -s "$tmp_wsl_conf" /etc/wsl.conf; then
+  echo "wsl: updating /etc/wsl.conf"
+  if [ -f /etc/wsl.conf ]; then
+    diff -u /etc/wsl.conf "$tmp_wsl_conf" || true
+  fi
+  sudo install -m 644 -o root -g root "$tmp_wsl_conf" /etc/wsl.conf
+  wsl_conf_updated=1
+else
+  echo "wsl: /etc/wsl.conf is already up to date"
+fi
+
+# Link selected Windows editor CLIs into ~/.local/bin (works with appendWindowsPath = false)
+mkdir -p "$HOME/.local/bin"
+if [ -x /mnt/c/Windows/System32/cmd.exe ] && command -v wslpath >/dev/null 2>&1; then
+  win_home="$(cd /mnt/c && /mnt/c/Windows/System32/cmd.exe /c "echo %USERPROFILE%" 2>/dev/null | tr -d '\r\n' || true)"
+  if [ -n "$win_home" ]; then
+    wsl_win_home="$(wslpath -u "$win_home" 2>/dev/null || true)"
+    if [ -n "$wsl_win_home" ] && [ -x "$wsl_win_home/AppData/Local/Programs/Zed/bin/zed" ]; then
+      ln -sfn "$wsl_win_home/AppData/Local/Programs/Zed/bin/zed" "$HOME/.local/bin/zed"
+      echo "wsl: linked ~/.local/bin/zed"
+    fi
+  fi
+fi
+if [ -x "/mnt/c/Program Files/Microsoft VS Code Insiders/bin/code-insiders" ]; then
+  ln -sfn "/mnt/c/Program Files/Microsoft VS Code Insiders/bin/code-insiders" "$HOME/.local/bin/code-insiders"
+  echo "wsl: linked ~/.local/bin/code-insiders"
+fi
+
+if [ "$wsl_conf_updated" -eq 1 ]; then
+  echo "wsl: /etc/wsl.conf updated. Run 'wsl.exe --shutdown' from Windows to apply."
+fi
+{{ end -}}
