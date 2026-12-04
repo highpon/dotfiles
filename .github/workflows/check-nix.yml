@@ -1,0 +1,181 @@
+name: Check Nix profiles
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+  NIX_CONFIG: |
+    experimental-features = nix-command flakes
+    use-xdg-base-directories = false
+
+jobs:
+  nix-x86_64-linux:
+    runs-on: ubuntu-latest
+    env:
+      PROFILE: sshiraki@x86_64-linux
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: DeterminateSystems/determinate-nix-action@v3.24.3
+
+      - name: Verify Nix setup
+        run: |
+          nix --version
+          nix config show
+
+      - name: Prepare mise and chezmoi
+        run: |
+          mkdir -p ~/.config/mise
+          cp private_dot_config/mise/config.toml ~/.config/mise/config.toml
+
+      - uses: jdx/mise-action@v5
+        with:
+          install: false
+          cache: false
+
+      - name: Verify target tool filters
+        run: |
+          mise install --dry-run
+          mise ls --current --global --json
+
+      - name: Run chezmoi rendering checks
+        run: |
+          mise exec chezmoi@latest -- tests/check-target-rendering.sh
+          mise exec chezmoi@latest -- tests/check-mise-migration-safety.sh
+
+      - name: Check and build Home Manager profile
+        run: |
+          test -f nix/flake.lock
+          git ls-files --error-unmatch nix/flake.lock
+          nix flake check --no-update-lock-file ./nix
+          tests/check-nix-profile-packages.sh
+          nix build --no-update-lock-file "./nix#homeConfigurations.\"$PROFILE\".activationPackage"
+          nix run --no-update-lock-file ./nix#home-manager -- --version
+          tests/check-flake-lock-frozen.sh
+          git diff --exit-code -- nix/flake.lock
+          test -z "$(git status --porcelain --untracked-files=all -- nix/flake.lock)"
+
+  nix-aarch64-linux:
+    runs-on: ubuntu-24.04-arm
+    env:
+      PROFILE: sshiraki@aarch64-linux
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: DeterminateSystems/determinate-nix-action@v3.24.3
+
+      - name: Verify Nix setup
+        run: |
+          nix --version
+          nix config show
+
+      - name: Prepare mise and chezmoi
+        run: |
+          mkdir -p ~/.config/mise
+          cp private_dot_config/mise/config.toml ~/.config/mise/config.toml
+
+      - uses: jdx/mise-action@v5
+        with:
+          install: false
+          cache: false
+
+      - name: Verify target tool filters
+        run: |
+          mise install --dry-run
+          mise ls --current --global --json
+
+      - name: Run chezmoi rendering checks
+        run: |
+          mise exec chezmoi@latest -- tests/check-target-rendering.sh
+          mise exec chezmoi@latest -- tests/check-mise-migration-safety.sh
+
+      - name: Check and build Home Manager profile
+        run: |
+          test -f nix/flake.lock
+          git ls-files --error-unmatch nix/flake.lock
+          nix flake check --no-update-lock-file ./nix
+          tests/check-nix-profile-packages.sh
+          nix build --no-update-lock-file "./nix#homeConfigurations.\"$PROFILE\".activationPackage"
+          nix run --no-update-lock-file ./nix#home-manager -- --version
+          tests/check-flake-lock-frozen.sh
+          git diff --exit-code -- nix/flake.lock
+          test -z "$(git status --porcelain --untracked-files=all -- nix/flake.lock)"
+
+  nix-aarch64-darwin:
+    runs-on: macos-26
+    env:
+      PROFILE: sshiraki@aarch64-darwin
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: DeterminateSystems/determinate-nix-action@v3.24.3
+
+      - name: Verify Nix setup
+        run: |
+          nix --version
+          nix config show
+
+      - name: Prepare mise and chezmoi
+        run: |
+          mkdir -p ~/.config/mise
+          cp private_dot_config/mise/config.toml ~/.config/mise/config.toml
+
+      - uses: jdx/mise-action@v5
+        with:
+          install: false
+          cache: false
+
+      - name: Verify target tool filters
+        run: |
+          mise install --dry-run
+          mise ls --current --global --json
+
+      - name: Run chezmoi rendering checks
+        run: |
+          mise exec chezmoi@latest -- tests/check-target-rendering.sh
+          mise exec chezmoi@latest -- tests/check-mise-migration-safety.sh
+
+      - name: Check and build Home Manager profile
+        run: |
+          test -f nix/flake.lock
+          git ls-files --error-unmatch nix/flake.lock
+          nix flake check --no-update-lock-file ./nix
+          tests/check-nix-profile-packages.sh
+          nix build --no-update-lock-file "./nix#homeConfigurations.\"$PROFILE\".activationPackage"
+          nix run --no-update-lock-file ./nix#home-manager -- --version
+          tests/check-flake-lock-frozen.sh
+          git diff --exit-code -- nix/flake.lock
+          test -z "$(git status --porcelain --untracked-files=all -- nix/flake.lock)"
+
+  intel-template:
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Prepare mise and chezmoi
+        run: |
+          mkdir -p ~/.config/mise
+          cp private_dot_config/mise/config.toml ~/.config/mise/config.toml
+
+      - uses: jdx/mise-action@v5
+        with:
+          install: false
+          cache: false
+
+      - name: Keep the existing Intel sheldon owner available
+        run: brew list --versions sheldon || brew install sheldon
+
+      - name: Verify target tool filters
+        run: |
+          mise install --dry-run
+          mise ls --current --global --json
+
+      - name: Run chezmoi rendering checks
+        run: |
+          mise exec chezmoi@latest -- tests/check-target-rendering.sh
+          mise exec chezmoi@latest -- tests/check-mise-migration-safety.sh

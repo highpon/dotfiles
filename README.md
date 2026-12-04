@@ -163,6 +163,57 @@ to push over SSH or to commit.
 
 Global git ignores (e.g. `.DS_Store`) are in `~/.config/git/ignore`.
 
+## Home Manager staging
+
+The Nix flake stages a subset of CLI tools while their mise declarations are
+retained for rollback. The profile is not activated automatically by
+`chezmoi apply` or `chezmoi update`. Review the staged source first, then run
+the matching command from the chezmoi source directory (`chezmoi cd`) on each
+host:
+
+```sh
+# wsl-x64 — Arch Linux / WSL2 / x86_64
+nix run --no-update-lock-file ./nix#home-manager -- switch \
+  --flake ./nix#sshiraki@x86_64-linux
+
+# linux-arm64 — ARM64 WSL2
+nix run --no-update-lock-file ./nix#home-manager -- switch \
+  --flake ./nix#sshiraki@aarch64-linux
+
+# mac-arm64 — Apple Silicon macOS
+nix run --no-update-lock-file ./nix#home-manager -- switch \
+  --flake ./nix#sshiraki@aarch64-darwin
+```
+
+After switching, record the host alias, profile, active Home Manager
+generation (`home-manager generations`), and the results of:
+
+```sh
+command -v fzf gh jq nvim go stack kind krew herdr hunk tofu
+fzf --version
+gh --version
+jq --version
+nvim --version
+go version
+stack --version
+kind version
+krew version
+herdr --version
+hunk --version
+tofu version
+kubectl version --client
+```
+
+The `kubectl` command and its zsh completion remain mise-owned for now. Keep
+all mise declarations and keep automatic pruning disabled until every
+dependent host is verified; do not run `mise prune` during staging or
+rollback. Intel Macs continue to use their existing Homebrew/mise setup and
+do not receive a Nix profile.
+
+The Bitwarden SSH-agent relay is supported only on x86_64 WSL2. ARM64 WSL2
+does not install or enable the relay. The relay and Tailscale systemd service
+remain outside Home Manager.
+
 ## Updating
 
 ```sh

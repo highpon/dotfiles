@@ -2,7 +2,7 @@
 #!/bin/sh
 # Setup tailscaled systemd service for Tailscale installed via mise.
 # Re-runs whenever mise config changes.
-# mise config hash: {{ include "private_dot_config/mise/config.toml" | sha256sum }}
+# tailscale tool hash: {{ include "private_dot_config/mise/config.toml" | regexFind "(?m)^\"aqua:tailscale/tailscale\" = \"[^\"]+\"$" | sha256sum }}
 set -eu
 
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
