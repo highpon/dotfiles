@@ -10,25 +10,29 @@ if ! command -v pacman >/dev/null 2>&1; then
   echo "install-packages: pacman not found; install packages/pacman.txt manually" >&2
   exit 0
 fi
+# shellcheck disable=SC2046 # Split the package list into pacman arguments.
 missing=$(pacman -T $(grep -vE '^\s*(#|$)' <<'PACKAGES'
 {{ include "packages/pacman.txt" }}
 PACKAGES
 ) || true)
 if [ -n "$missing" ]; then
-  echo "install-packages: installing $(echo $missing)"
+  echo "install-packages: installing $missing"
+  # shellcheck disable=SC2086 # Split pacman's whitespace-separated output into arguments.
   sudo pacman -S --needed --noconfirm $missing
 fi
 
+# shellcheck disable=SC2046 # Split the package list into pacman arguments.
 missing_aur=$(pacman -T $(grep -vE '^\s*(#|$)' <<'PACKAGES'
 {{ include "packages/aur.txt" }}
 PACKAGES
 ) || true)
 if [ -n "$missing_aur" ]; then
   if command -v paru >/dev/null 2>&1; then
-    echo "install-packages: installing from AUR: $(echo $missing_aur)"
+    echo "install-packages: installing from AUR: $missing_aur"
+    # shellcheck disable=SC2086 # Split pacman's whitespace-separated output into arguments.
     paru -S --needed --noconfirm --skipreview $missing_aur
   else
-    echo "install-packages: paru not found; install from AUR manually: $(echo $missing_aur)" >&2
+    echo "install-packages: paru not found; install from AUR manually: $missing_aur" >&2
   fi
 fi
 {{- else if eq .chezmoi.os "darwin" }}
