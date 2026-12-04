@@ -10,6 +10,39 @@ if [[ -S ~/.bitwarden-ssh-agent.sock ]]; then
   export SSH_AUTH_SOCK=~/.bitwarden-ssh-agent.sock
 fi
 
+# Deduplicate PATH entries
+typeset -U path PATH
+
+# On WSL, strip /mnt/* (Windows PATH) before mise/compinit/plugins to avoid slow
+# 9P scans during command hashing, syntax highlighting, and chpwd hooks.
+# Preserve Windows editor CLIs (zed, code-insiders) as functions so they still work.
+if [[ -n $WSL_DISTRO_NAME ]]; then
+  if [[ -z $_WSL_ZED_BIN || -z $_WSL_CODE_INSIDERS_BIN ]]; then
+    () {
+      local _win_dir
+      for _win_dir in ${(M)path:#/mnt/*}; do
+        case "$_win_dir" in
+          */Zed/bin)
+            export _WSL_ZED_BIN="${_win_dir}/zed"
+            ;;
+          *"/Microsoft VS Code Insiders/bin")
+            export _WSL_CODE_INSIDERS_BIN="${_win_dir}/code-insiders"
+            ;;
+        esac
+      done
+    }
+  fi
+  path=( ${path:#/mnt/*} )
+  [[ ! -x $HOME/.local/bin/zed && -n $_WSL_ZED_BIN ]] && zed() { "$_WSL_ZED_BIN" "$@"; }
+  [[ ! -x $HOME/.local/bin/code-insiders && -n $_WSL_CODE_INSIDERS_BIN ]] && code-insiders() { "$_WSL_CODE_INSIDERS_BIN" "$@"; }
+
+  # Prevent inherited mise state (e.g. from herdr/parent shells) from restoring /mnt/*
+  if [[ "${__MISE_ORIG_PATH:-}" == */mnt/* ]]; then
+    unset __MISE_ORIG_PATH __MISE_DIFF __MISE_SESSION
+    path=( ${path:#${XDG_DATA_HOME:-$HOME/.local/share}/mise/*} )
+  fi
+fi
+
 # mise must be activated before sheldon, since sheldon is installed by mise
 export PATH="$HOME/.local/bin:$PATH"
 eval "$(mise activate zsh)"
@@ -21,7 +54,15 @@ fi
 {{ end }}
 
 autoload -Uz compinit
-compinit
+() {
+  local zcompdump="${ZDOTDIR:-$HOME}/.zcompdump"
+  local -a stale=( ${zcompdump}(N.mh+24) )
+  if [[ -f $zcompdump ]] && (( ${#stale} == 0 )); then
+    compinit -C
+  else
+    compinit
+  fi
+}
 
 eval "$(sheldon source)"
 
@@ -48,4 +89,10 @@ zle -N fzf-select-history
 bindkey '^r' fzf-select-history
 
 alias k="kubectl"
-(( $+commands[kubectl] )) && source <(kubectl completion zsh)
+if (( $+commands[kubectl] )); then
+  if (( $+functions[zsh-defer] )); then
+    zsh-defer -c 'source <(kubectl completion zsh)'
+  else
+    source <(kubectl completion zsh)
+  fi
+fi

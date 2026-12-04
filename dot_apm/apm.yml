@@ -4,17 +4,28 @@ description: Global AI agent skills managed via dotfiles and APM
 targets:
   - gemini
   - opencode
+  - agent-skills
 dependencies:
   apm:
     # ── 独自スキル (Custom Skills) ──
     # プラン作成後の上位モデル反復レビュー (完成プランをより賢いモデルに採点させ、合格基準を満たすまで改善)
-    - path: ./skills/plan-review-loop
+    - path: ~/.apm/skills/plan-review-loop
     # 検証内容ベース実装後の上位モデル反復レビュー (検証要件・テスト先行で実装し、より賢いモデルのコードレビュー合格まで改善)
-    - path: ./skills/impl-review-loop
+    - path: ~/.apm/skills/impl-review-loop
+    # PR テンプレート準拠＋上位モデル反復レビュー後に gh で PR 作成・ブラウザ表示
+    - path: ~/.apm/skills/pr-create
+    # AI のファイル変更作業を .worktrees/<branch> で自動隔離 (事前安全チェック〜.env引継〜並列管理〜後始末まで一貫運用)
+    - path: ~/.apm/skills/git-worktree-workflow
 
     # ── エンジニアリング規律 & ワークフロー (Superpowers) ──
-    # ソフトウェア開発ライフサイクル総合フレームワーク (計画、TDD、体系的デバッグ、完了前検証など15スキル + SessionStartフック)
-    - obra/superpowers
+    # ソフトウェア開発ライフサイクル総合フレームワーク (計画、TDD、体系的デバッグ、完了前検証など15スキル)
+    # NOTE: APM >=0.39 removed hook filename target routing; obra/superpowers ships
+    # hooks-cursor.json, which fails on hook-capable targets like gemini. Narrow to
+    # agent-skills (~/.agents/skills) and opencode (~/.config/opencode/skills).
+    - git: obra/superpowers
+      targets:
+        - agent-skills
+        - opencode
     # 要件定義・仕様合意 (質問攻めによる曖昧さ排除＋ADR/CONTEXT.md自動生成)
     - mattpocock/skills/skills/engineering/grill-with-docs
     # 体系的バグ調査 (再現→最小化→仮説→計装→修正→回帰テスト)
@@ -46,4 +57,3 @@ dependencies:
   mcp:
     # ブラウザ自動操作 (アクセシビリティツリー経由のE2Eテスト・画面確認・データ取得)
     - microsoft/playwright-mcp
-mcp: []

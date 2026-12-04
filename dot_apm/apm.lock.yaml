@@ -1,16 +1,86 @@
 lockfile_version: '4'
-apm_version: 0.38.0
+apm_version: 0.39.1
 manifest_targets:
+- agent-skills
 - gemini
 - opencode
 dependencies:
+- repo_url: _local/git-worktree-workflow
+  name: git-worktree-workflow
+  version: unknown
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/git-worktree-workflow
+  - .agents/skills/git-worktree-workflow/SKILL.md
+  - .agents/skills/git-worktree-workflow/references/setup-and-cleanup.md
+  - .config/opencode/skills/git-worktree-workflow
+  - .config/opencode/skills/git-worktree-workflow/SKILL.md
+  - .config/opencode/skills/git-worktree-workflow/references/setup-and-cleanup.md
+  deployed_file_hashes:
+    .agents/skills/git-worktree-workflow/SKILL.md: sha256:3c27bdbe04461f6984fe2d6894c6fd9ab3f41d33b67634c0efb8db82540f8479
+    .agents/skills/git-worktree-workflow/references/setup-and-cleanup.md: sha256:dc94cd6485dbfd1feaf73b84c6b5842ccfe520ffd423d5a20f2ff5737510c482
+    .config/opencode/skills/git-worktree-workflow/SKILL.md: sha256:3c27bdbe04461f6984fe2d6894c6fd9ab3f41d33b67634c0efb8db82540f8479
+    .config/opencode/skills/git-worktree-workflow/references/setup-and-cleanup.md: sha256:dc94cd6485dbfd1feaf73b84c6b5842ccfe520ffd423d5a20f2ff5737510c482
+  source: local
+  local_path: ~/.apm/skills/git-worktree-workflow
+  content_hash: sha256:fc441885057384aa3c9ba4e09488625ed5f7a4000164d746e4921b062b7a40f5
+- repo_url: _local/impl-review-loop
+  name: impl-review-loop
+  version: unknown
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/impl-review-loop
+  - .agents/skills/impl-review-loop/SKILL.md
+  - .agents/skills/impl-review-loop/references/reviewer-prompt.md
+  - .config/opencode/skills/impl-review-loop
+  - .config/opencode/skills/impl-review-loop/SKILL.md
+  - .config/opencode/skills/impl-review-loop/references/reviewer-prompt.md
+  deployed_file_hashes:
+    .agents/skills/impl-review-loop/SKILL.md: sha256:d58747e3bb8b6142dd8dc804f5bc64f9ef983549d26c243dc4dd2c48cbce6793
+    .agents/skills/impl-review-loop/references/reviewer-prompt.md: sha256:6ba1afd4643e80e62cd3b9a6401c6619ada819a7cb92c0b206bb35ce06eedd61
+    .config/opencode/skills/impl-review-loop/SKILL.md: sha256:d58747e3bb8b6142dd8dc804f5bc64f9ef983549d26c243dc4dd2c48cbce6793
+    .config/opencode/skills/impl-review-loop/references/reviewer-prompt.md: sha256:6ba1afd4643e80e62cd3b9a6401c6619ada819a7cb92c0b206bb35ce06eedd61
+  source: local
+  local_path: ~/.apm/skills/impl-review-loop
+  content_hash: sha256:c90daa7443ca5b9df73b28ce32f0fb3984b7d29325d7c7d5081d74ab52fbfaaa
 - repo_url: _local/plan-review-loop
   name: plan-review-loop
   version: unknown
   package_type: claude_skill
+  deployed_files:
+  - .agents/skills/plan-review-loop
+  - .agents/skills/plan-review-loop/SKILL.md
+  - .agents/skills/plan-review-loop/references/reviewer-prompt.md
+  - .config/opencode/skills/plan-review-loop
+  - .config/opencode/skills/plan-review-loop/SKILL.md
+  - .config/opencode/skills/plan-review-loop/references/reviewer-prompt.md
+  deployed_file_hashes:
+    .agents/skills/plan-review-loop/SKILL.md: sha256:d6ccb28e8887f10776c65dc2d8f227ba99dd68e85bc34beffc0f632faf27e270
+    .agents/skills/plan-review-loop/references/reviewer-prompt.md: sha256:1a4c125c4b435bb4353686b35ca6ff1d021746473506d18e124feea14226ffa9
+    .config/opencode/skills/plan-review-loop/SKILL.md: sha256:d6ccb28e8887f10776c65dc2d8f227ba99dd68e85bc34beffc0f632faf27e270
+    .config/opencode/skills/plan-review-loop/references/reviewer-prompt.md: sha256:1a4c125c4b435bb4353686b35ca6ff1d021746473506d18e124feea14226ffa9
   source: local
-  local_path: ./skills/plan-review-loop
+  local_path: ~/.apm/skills/plan-review-loop
   content_hash: sha256:6340a1f537d40be37e4d6e385de7e7b1ecae18a51a4419f336d63931c32de7d5
+- repo_url: _local/pr-create
+  name: pr-create
+  version: unknown
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/pr-create
+  - .agents/skills/pr-create/SKILL.md
+  - .agents/skills/pr-create/references/reviewer-prompt.md
+  - .config/opencode/skills/pr-create
+  - .config/opencode/skills/pr-create/SKILL.md
+  - .config/opencode/skills/pr-create/references/reviewer-prompt.md
+  deployed_file_hashes:
+    .agents/skills/pr-create/SKILL.md: sha256:df510a676d10d2dcef2e80c6441ca595814af387b31c6ff9dc1a7c74cf8fd37c
+    .agents/skills/pr-create/references/reviewer-prompt.md: sha256:5a902184e109e7293008f111d7f10ed08113c6375b6603a3631d51fb754b4de8
+    .config/opencode/skills/pr-create/SKILL.md: sha256:df510a676d10d2dcef2e80c6441ca595814af387b31c6ff9dc1a7c74cf8fd37c
+    .config/opencode/skills/pr-create/references/reviewer-prompt.md: sha256:5a902184e109e7293008f111d7f10ed08113c6375b6603a3631d51fb754b4de8
+  source: local
+  local_path: ~/.apm/skills/pr-create
+  content_hash: sha256:70f3cc721e9fe74ee05afbae57052e6917997e574cf68e32ae0945293fda5911
 - repo_url: anthropics/skills
   name: doc-coauthoring
   host: github.com
@@ -399,14 +469,18 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/review-and-refactor
+  - .agents/skills/review-and-refactor/LICENSE
   - .agents/skills/review-and-refactor/SKILL.md
   - .claude/skills/review-and-refactor
   - .claude/skills/review-and-refactor/SKILL.md
   - .config/opencode/skills/review-and-refactor
+  - .config/opencode/skills/review-and-refactor/LICENSE
   - .config/opencode/skills/review-and-refactor/SKILL.md
   deployed_file_hashes:
+    .agents/skills/review-and-refactor/LICENSE: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
     .agents/skills/review-and-refactor/SKILL.md: sha256:95b48ed4b137777ddc87b77cb0873ed7f485141a517825e71af1a984cf5a6cd6
     .claude/skills/review-and-refactor/SKILL.md: sha256:95b48ed4b137777ddc87b77cb0873ed7f485141a517825e71af1a984cf5a6cd6
+    .config/opencode/skills/review-and-refactor/LICENSE: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
     .config/opencode/skills/review-and-refactor/SKILL.md: sha256:95b48ed4b137777ddc87b77cb0873ed7f485141a517825e71af1a984cf5a6cd6
   content_hash: sha256:7bc21b86c2164465a18912a267bf6893e2c72604b3cebfe9c14d61c580a49073
   carried_licenses:
@@ -424,6 +498,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/use-modern-go
+  - .agents/skills/use-modern-go/LICENSE
   - .agents/skills/use-modern-go/SKILL.md
   - .agents/skills/use-modern-go/scripts/VERSION
   - .agents/skills/use-modern-go/scripts/run-tool.ps1
@@ -434,11 +509,13 @@ dependencies:
   - .claude/skills/use-modern-go/scripts/run-tool.ps1
   - .claude/skills/use-modern-go/scripts/run-tool.sh
   - .config/opencode/skills/use-modern-go
+  - .config/opencode/skills/use-modern-go/LICENSE
   - .config/opencode/skills/use-modern-go/SKILL.md
   - .config/opencode/skills/use-modern-go/scripts/VERSION
   - .config/opencode/skills/use-modern-go/scripts/run-tool.ps1
   - .config/opencode/skills/use-modern-go/scripts/run-tool.sh
   deployed_file_hashes:
+    .agents/skills/use-modern-go/LICENSE: sha256:304264c63c5fb4cf3bc22746f1fd8958fc34f69cf1a389f7c7b2182985691bfd
     .agents/skills/use-modern-go/SKILL.md: sha256:d5f4918c97aa4d8bd5ae4df31ab74dea56175248bd432169677c3ff432888f16
     .agents/skills/use-modern-go/scripts/VERSION: sha256:588f5d8e92b8639ca0f92b568a7f881a32531a06112de4bb7705f4fbeede5ae5
     .agents/skills/use-modern-go/scripts/run-tool.ps1: sha256:7bd7bd8c8394e9cdbd290251b143e54639e527d52a1099135f1ba91edb5a677b
@@ -447,6 +524,7 @@ dependencies:
     .claude/skills/use-modern-go/scripts/VERSION: sha256:588f5d8e92b8639ca0f92b568a7f881a32531a06112de4bb7705f4fbeede5ae5
     .claude/skills/use-modern-go/scripts/run-tool.ps1: sha256:7bd7bd8c8394e9cdbd290251b143e54639e527d52a1099135f1ba91edb5a677b
     .claude/skills/use-modern-go/scripts/run-tool.sh: sha256:a593b2484834fc7d068e7cbe1a09f92b149ed61b9a07556ea50790d95f50a25b
+    .config/opencode/skills/use-modern-go/LICENSE: sha256:304264c63c5fb4cf3bc22746f1fd8958fc34f69cf1a389f7c7b2182985691bfd
     .config/opencode/skills/use-modern-go/SKILL.md: sha256:d5f4918c97aa4d8bd5ae4df31ab74dea56175248bd432169677c3ff432888f16
     .config/opencode/skills/use-modern-go/scripts/VERSION: sha256:588f5d8e92b8639ca0f92b568a7f881a32531a06112de4bb7705f4fbeede5ae5
     .config/opencode/skills/use-modern-go/scripts/run-tool.ps1: sha256:7bd7bd8c8394e9cdbd290251b143e54639e527d52a1099135f1ba91edb5a677b
@@ -466,6 +544,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/diagnosing-bugs
+  - .agents/skills/diagnosing-bugs/LICENSE
   - .agents/skills/diagnosing-bugs/SKILL.md
   - .agents/skills/diagnosing-bugs/agents/openai.yaml
   - .agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh
@@ -474,16 +553,19 @@ dependencies:
   - .claude/skills/diagnosing-bugs/agents/openai.yaml
   - .claude/skills/diagnosing-bugs/scripts/hitl-loop.template.sh
   - .config/opencode/skills/diagnosing-bugs
+  - .config/opencode/skills/diagnosing-bugs/LICENSE
   - .config/opencode/skills/diagnosing-bugs/SKILL.md
   - .config/opencode/skills/diagnosing-bugs/agents/openai.yaml
   - .config/opencode/skills/diagnosing-bugs/scripts/hitl-loop.template.sh
   deployed_file_hashes:
+    .agents/skills/diagnosing-bugs/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .agents/skills/diagnosing-bugs/SKILL.md: sha256:77f3cf31bc99b2f49af943222526531fcc9fc41d047626d3640e875e85af3e84
     .agents/skills/diagnosing-bugs/agents/openai.yaml: sha256:3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b
     .agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh: sha256:35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503
     .claude/skills/diagnosing-bugs/SKILL.md: sha256:77f3cf31bc99b2f49af943222526531fcc9fc41d047626d3640e875e85af3e84
     .claude/skills/diagnosing-bugs/agents/openai.yaml: sha256:3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b
     .claude/skills/diagnosing-bugs/scripts/hitl-loop.template.sh: sha256:35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503
+    .config/opencode/skills/diagnosing-bugs/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .config/opencode/skills/diagnosing-bugs/SKILL.md: sha256:77f3cf31bc99b2f49af943222526531fcc9fc41d047626d3640e875e85af3e84
     .config/opencode/skills/diagnosing-bugs/agents/openai.yaml: sha256:3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b
     .config/opencode/skills/diagnosing-bugs/scripts/hitl-loop.template.sh: sha256:35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503
@@ -502,19 +584,23 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/grill-with-docs
+  - .agents/skills/grill-with-docs/LICENSE
   - .agents/skills/grill-with-docs/SKILL.md
   - .agents/skills/grill-with-docs/agents/openai.yaml
   - .claude/skills/grill-with-docs
   - .claude/skills/grill-with-docs/SKILL.md
   - .claude/skills/grill-with-docs/agents/openai.yaml
   - .config/opencode/skills/grill-with-docs
+  - .config/opencode/skills/grill-with-docs/LICENSE
   - .config/opencode/skills/grill-with-docs/SKILL.md
   - .config/opencode/skills/grill-with-docs/agents/openai.yaml
   deployed_file_hashes:
+    .agents/skills/grill-with-docs/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .agents/skills/grill-with-docs/SKILL.md: sha256:7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe
     .agents/skills/grill-with-docs/agents/openai.yaml: sha256:94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9
     .claude/skills/grill-with-docs/SKILL.md: sha256:7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe
     .claude/skills/grill-with-docs/agents/openai.yaml: sha256:94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9
+    .config/opencode/skills/grill-with-docs/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .config/opencode/skills/grill-with-docs/SKILL.md: sha256:7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe
     .config/opencode/skills/grill-with-docs/agents/openai.yaml: sha256:94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9
   content_hash: sha256:8973c3d9463fc9dd708adc36a0f97b01aab4ae7d6a0217c2aa0f0a7ef206b83c
@@ -532,6 +618,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/tdd
+  - .agents/skills/tdd/LICENSE
   - .agents/skills/tdd/SKILL.md
   - .agents/skills/tdd/agents/openai.yaml
   - .agents/skills/tdd/mocking.md
@@ -542,11 +629,13 @@ dependencies:
   - .claude/skills/tdd/mocking.md
   - .claude/skills/tdd/tests.md
   - .config/opencode/skills/tdd
+  - .config/opencode/skills/tdd/LICENSE
   - .config/opencode/skills/tdd/SKILL.md
   - .config/opencode/skills/tdd/agents/openai.yaml
   - .config/opencode/skills/tdd/mocking.md
   - .config/opencode/skills/tdd/tests.md
   deployed_file_hashes:
+    .agents/skills/tdd/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .agents/skills/tdd/SKILL.md: sha256:cb01f66bebfaa25fa1f88e6b7e769cd9fd9f35b1120b8563749820738814c927
     .agents/skills/tdd/agents/openai.yaml: sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b
     .agents/skills/tdd/mocking.md: sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef
@@ -555,6 +644,7 @@ dependencies:
     .claude/skills/tdd/agents/openai.yaml: sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b
     .claude/skills/tdd/mocking.md: sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef
     .claude/skills/tdd/tests.md: sha256:859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a
+    .config/opencode/skills/tdd/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .config/opencode/skills/tdd/SKILL.md: sha256:cb01f66bebfaa25fa1f88e6b7e769cd9fd9f35b1120b8563749820738814c927
     .config/opencode/skills/tdd/agents/openai.yaml: sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b
     .config/opencode/skills/tdd/mocking.md: sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef
@@ -572,6 +662,7 @@ dependencies:
   package_type: marketplace_plugin
   deployed_files:
   - .agents/skills/brainstorming
+  - .agents/skills/brainstorming/LICENSE
   - .agents/skills/brainstorming/SKILL.md
   - .agents/skills/brainstorming/scripts/frame-template.html
   - .agents/skills/brainstorming/scripts/helper.js
@@ -581,6 +672,7 @@ dependencies:
   - .agents/skills/brainstorming/spec-document-reviewer-prompt.md
   - .agents/skills/brainstorming/visual-companion.md
   - .agents/skills/diagnosing-superpowers
+  - .agents/skills/diagnosing-superpowers/LICENSE
   - .agents/skills/diagnosing-superpowers/SKILL.md
   - .agents/skills/diagnosing-superpowers/prompts/analyst-common.md
   - .agents/skills/diagnosing-superpowers/prompts/cost-and-time.md
@@ -602,19 +694,25 @@ dependencies:
   - .agents/skills/diagnosing-superpowers/templates/issue.md
   - .agents/skills/diagnosing-superpowers/templates/report.md
   - .agents/skills/dispatching-parallel-agents
+  - .agents/skills/dispatching-parallel-agents/LICENSE
   - .agents/skills/dispatching-parallel-agents/SKILL.md
   - .agents/skills/executing-plans
+  - .agents/skills/executing-plans/LICENSE
   - .agents/skills/executing-plans/SKILL.md
   - .agents/skills/executing-plans/scripts/task-done
   - .agents/skills/executing-plans/scripts/task-start
   - .agents/skills/finishing-a-development-branch
+  - .agents/skills/finishing-a-development-branch/LICENSE
   - .agents/skills/finishing-a-development-branch/SKILL.md
   - .agents/skills/receiving-code-review
+  - .agents/skills/receiving-code-review/LICENSE
   - .agents/skills/receiving-code-review/SKILL.md
   - .agents/skills/requesting-code-review
+  - .agents/skills/requesting-code-review/LICENSE
   - .agents/skills/requesting-code-review/SKILL.md
   - .agents/skills/requesting-code-review/code-reviewer.md
   - .agents/skills/subagent-driven-development
+  - .agents/skills/subagent-driven-development/LICENSE
   - .agents/skills/subagent-driven-development/SKILL.md
   - .agents/skills/subagent-driven-development/implementer-prompt.md
   - .agents/skills/subagent-driven-development/re-review-prompt.md
@@ -624,6 +722,7 @@ dependencies:
   - .agents/skills/subagent-driven-development/task-reviewer-prompt.md
   - .agents/skills/systematic-debugging
   - .agents/skills/systematic-debugging/CREATION-LOG.md
+  - .agents/skills/systematic-debugging/LICENSE
   - .agents/skills/systematic-debugging/SKILL.md
   - .agents/skills/systematic-debugging/condition-based-waiting-example.ts
   - .agents/skills/systematic-debugging/condition-based-waiting.md
@@ -635,11 +734,14 @@ dependencies:
   - .agents/skills/systematic-debugging/test-pressure-2.md
   - .agents/skills/systematic-debugging/test-pressure-3.md
   - .agents/skills/test-driven-development
+  - .agents/skills/test-driven-development/LICENSE
   - .agents/skills/test-driven-development/SKILL.md
   - .agents/skills/test-driven-development/writing-good-tests.md
   - .agents/skills/using-git-worktrees
+  - .agents/skills/using-git-worktrees/LICENSE
   - .agents/skills/using-git-worktrees/SKILL.md
   - .agents/skills/using-superpowers
+  - .agents/skills/using-superpowers/LICENSE
   - .agents/skills/using-superpowers/SKILL.md
   - .agents/skills/using-superpowers/references/antigravity-tools.md
   - .agents/skills/using-superpowers/references/claude-code-tools.md
@@ -649,10 +751,13 @@ dependencies:
   - .agents/skills/using-superpowers/references/muse-tools.md
   - .agents/skills/using-superpowers/references/pi-tools.md
   - .agents/skills/verification-before-completion
+  - .agents/skills/verification-before-completion/LICENSE
   - .agents/skills/verification-before-completion/SKILL.md
   - .agents/skills/writing-plans
+  - .agents/skills/writing-plans/LICENSE
   - .agents/skills/writing-plans/SKILL.md
   - .agents/skills/writing-skills
+  - .agents/skills/writing-skills/LICENSE
   - .agents/skills/writing-skills/SKILL.md
   - .agents/skills/writing-skills/anthropic-best-practices.md
   - .agents/skills/writing-skills/examples/CLAUDE_MD_TESTING.md
@@ -752,6 +857,7 @@ dependencies:
   - .claude/skills/writing-skills/render-graphs.js
   - .claude/skills/writing-skills/testing-skills-with-subagents.md
   - .config/opencode/skills/brainstorming
+  - .config/opencode/skills/brainstorming/LICENSE
   - .config/opencode/skills/brainstorming/SKILL.md
   - .config/opencode/skills/brainstorming/scripts/frame-template.html
   - .config/opencode/skills/brainstorming/scripts/helper.js
@@ -761,6 +867,7 @@ dependencies:
   - .config/opencode/skills/brainstorming/spec-document-reviewer-prompt.md
   - .config/opencode/skills/brainstorming/visual-companion.md
   - .config/opencode/skills/diagnosing-superpowers
+  - .config/opencode/skills/diagnosing-superpowers/LICENSE
   - .config/opencode/skills/diagnosing-superpowers/SKILL.md
   - .config/opencode/skills/diagnosing-superpowers/prompts/analyst-common.md
   - .config/opencode/skills/diagnosing-superpowers/prompts/cost-and-time.md
@@ -782,19 +889,25 @@ dependencies:
   - .config/opencode/skills/diagnosing-superpowers/templates/issue.md
   - .config/opencode/skills/diagnosing-superpowers/templates/report.md
   - .config/opencode/skills/dispatching-parallel-agents
+  - .config/opencode/skills/dispatching-parallel-agents/LICENSE
   - .config/opencode/skills/dispatching-parallel-agents/SKILL.md
   - .config/opencode/skills/executing-plans
+  - .config/opencode/skills/executing-plans/LICENSE
   - .config/opencode/skills/executing-plans/SKILL.md
   - .config/opencode/skills/executing-plans/scripts/task-done
   - .config/opencode/skills/executing-plans/scripts/task-start
   - .config/opencode/skills/finishing-a-development-branch
+  - .config/opencode/skills/finishing-a-development-branch/LICENSE
   - .config/opencode/skills/finishing-a-development-branch/SKILL.md
   - .config/opencode/skills/receiving-code-review
+  - .config/opencode/skills/receiving-code-review/LICENSE
   - .config/opencode/skills/receiving-code-review/SKILL.md
   - .config/opencode/skills/requesting-code-review
+  - .config/opencode/skills/requesting-code-review/LICENSE
   - .config/opencode/skills/requesting-code-review/SKILL.md
   - .config/opencode/skills/requesting-code-review/code-reviewer.md
   - .config/opencode/skills/subagent-driven-development
+  - .config/opencode/skills/subagent-driven-development/LICENSE
   - .config/opencode/skills/subagent-driven-development/SKILL.md
   - .config/opencode/skills/subagent-driven-development/implementer-prompt.md
   - .config/opencode/skills/subagent-driven-development/re-review-prompt.md
@@ -804,6 +917,7 @@ dependencies:
   - .config/opencode/skills/subagent-driven-development/task-reviewer-prompt.md
   - .config/opencode/skills/systematic-debugging
   - .config/opencode/skills/systematic-debugging/CREATION-LOG.md
+  - .config/opencode/skills/systematic-debugging/LICENSE
   - .config/opencode/skills/systematic-debugging/SKILL.md
   - .config/opencode/skills/systematic-debugging/condition-based-waiting-example.ts
   - .config/opencode/skills/systematic-debugging/condition-based-waiting.md
@@ -815,11 +929,14 @@ dependencies:
   - .config/opencode/skills/systematic-debugging/test-pressure-2.md
   - .config/opencode/skills/systematic-debugging/test-pressure-3.md
   - .config/opencode/skills/test-driven-development
+  - .config/opencode/skills/test-driven-development/LICENSE
   - .config/opencode/skills/test-driven-development/SKILL.md
   - .config/opencode/skills/test-driven-development/writing-good-tests.md
   - .config/opencode/skills/using-git-worktrees
+  - .config/opencode/skills/using-git-worktrees/LICENSE
   - .config/opencode/skills/using-git-worktrees/SKILL.md
   - .config/opencode/skills/using-superpowers
+  - .config/opencode/skills/using-superpowers/LICENSE
   - .config/opencode/skills/using-superpowers/SKILL.md
   - .config/opencode/skills/using-superpowers/references/antigravity-tools.md
   - .config/opencode/skills/using-superpowers/references/claude-code-tools.md
@@ -829,10 +946,13 @@ dependencies:
   - .config/opencode/skills/using-superpowers/references/muse-tools.md
   - .config/opencode/skills/using-superpowers/references/pi-tools.md
   - .config/opencode/skills/verification-before-completion
+  - .config/opencode/skills/verification-before-completion/LICENSE
   - .config/opencode/skills/verification-before-completion/SKILL.md
   - .config/opencode/skills/writing-plans
+  - .config/opencode/skills/writing-plans/LICENSE
   - .config/opencode/skills/writing-plans/SKILL.md
   - .config/opencode/skills/writing-skills
+  - .config/opencode/skills/writing-skills/LICENSE
   - .config/opencode/skills/writing-skills/SKILL.md
   - .config/opencode/skills/writing-skills/anthropic-best-practices.md
   - .config/opencode/skills/writing-skills/examples/CLAUDE_MD_TESTING.md
@@ -843,6 +963,7 @@ dependencies:
   - .gemini/hooks/superpowers/hooks/run-hook.cmd
   - .gemini/hooks/superpowers/hooks/session-start
   deployed_file_hashes:
+    .agents/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/brainstorming/SKILL.md: sha256:a32d2255354775aa124855aa7100cf276bea096fff4ebb3a0edf57be216e6c72
     .agents/skills/brainstorming/scripts/frame-template.html: sha256:6a8a4e58bd6a44b904e2e3c57de774481d909204597e1498de53f1b2fecc4c4e
     .agents/skills/brainstorming/scripts/helper.js: sha256:43c6d69954a46ec34a2a262bcc62a9a7e83e839c739f199cb72646d397c686e3
@@ -851,6 +972,7 @@ dependencies:
     .agents/skills/brainstorming/scripts/stop-server.sh: sha256:0b5ccbbd57f62d3ed88993f7940b5ee0e5c0fc9b21c550c623da4f6292e47daf
     .agents/skills/brainstorming/spec-document-reviewer-prompt.md: sha256:95a0a195de9d984be2fffa95bab16fc8c563bc296a9cfc5e9c29cb3ece0d7457
     .agents/skills/brainstorming/visual-companion.md: sha256:6ffcb038b53254bd31debaa15e12dcd4ff24bd63d690e0b644ac6396701cf2e2
+    .agents/skills/diagnosing-superpowers/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/diagnosing-superpowers/SKILL.md: sha256:5a652f8132cc901eb5ca61f89157839f87a2f20aed037fc7a2b51051bc37cd19
     .agents/skills/diagnosing-superpowers/prompts/analyst-common.md: sha256:88801c36070be2a54a8a9a29632b01ab21db053e2e76ee49b5252a9b74ca4090
     .agents/skills/diagnosing-superpowers/prompts/cost-and-time.md: sha256:fe97a66d4db3b436816ef82694bda413b522b3a862dd41978da01e358fffecc4
@@ -871,14 +993,20 @@ dependencies:
     .agents/skills/diagnosing-superpowers/templates/case.md: sha256:597892462be83bc478536ec91f7c285f6dd25d119c560734a3a180fe8471301d
     .agents/skills/diagnosing-superpowers/templates/issue.md: sha256:8f28dbfe60602f77dda76d81815cb4e2dce7d3e2a93348890e1581be8310ac1f
     .agents/skills/diagnosing-superpowers/templates/report.md: sha256:38295d0fd785e8608f330815c59ebd7047942002ec7085aecbed54681f56b0c1
+    .agents/skills/dispatching-parallel-agents/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/dispatching-parallel-agents/SKILL.md: sha256:1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c
+    .agents/skills/executing-plans/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/executing-plans/SKILL.md: sha256:e313f3bc7c535009003193a581da6a4bee3c356ff00c6c6e1c9327517c4f1033
     .agents/skills/executing-plans/scripts/task-done: sha256:f704dc216e0602f95c601b9ee1113c9a55cc1c5f6e4d149dddfba0fd3ad1c314
     .agents/skills/executing-plans/scripts/task-start: sha256:f833693c8fce3700fc9f841562d80f8015cd40f652c168a3405ac3e46947a1fe
+    .agents/skills/finishing-a-development-branch/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/finishing-a-development-branch/SKILL.md: sha256:8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65
+    .agents/skills/receiving-code-review/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/receiving-code-review/SKILL.md: sha256:091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438
+    .agents/skills/requesting-code-review/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/requesting-code-review/SKILL.md: sha256:cfcee1b06774e7c0517f1e09be1a11f2d5680257072723e709ddbcf7e08b795a
     .agents/skills/requesting-code-review/code-reviewer.md: sha256:82e370be6b3447523816286195571e4216ba56ba1ad6ad0e87862294c4c78dcb
+    .agents/skills/subagent-driven-development/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/subagent-driven-development/SKILL.md: sha256:fc150fb8e62672aa807503e4bd367220dd0162483ac3c2b12c2868c6f3446121
     .agents/skills/subagent-driven-development/implementer-prompt.md: sha256:81dd9d5a3fb0b09b96b5829f03b9796842f3199ef7591d1ba1c2db2a515f64d0
     .agents/skills/subagent-driven-development/re-review-prompt.md: sha256:0828a5e9cbb12ba49f14621dd8c3953c48c0fc383e75bb5494f055ed0d6d824f
@@ -887,6 +1015,7 @@ dependencies:
     .agents/skills/subagent-driven-development/scripts/task-brief: sha256:cc563538e09abf719b34ddf4b2fa7a65cf3b301729039dbfa923cb060f729146
     .agents/skills/subagent-driven-development/task-reviewer-prompt.md: sha256:bfed55c8f19d0ff6ed57b0fe09127c92890e9311c6c73917129598826bf9ebe8
     .agents/skills/systematic-debugging/CREATION-LOG.md: sha256:c24733a5b1821bd6bed1fc950261f0b9f4e90097e0bbb96459d8179713730789
+    .agents/skills/systematic-debugging/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/systematic-debugging/SKILL.md: sha256:808fc5717aa88ad65efff312b11c186294d3e6ee301afb584e2f86599b137787
     .agents/skills/systematic-debugging/condition-based-waiting-example.ts: sha256:40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e
     .agents/skills/systematic-debugging/condition-based-waiting.md: sha256:e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26
@@ -897,9 +1026,12 @@ dependencies:
     .agents/skills/systematic-debugging/test-pressure-1.md: sha256:0b6a915db0054577819834c79be9eb614e97bddba10d73768e1fbe91cfed048a
     .agents/skills/systematic-debugging/test-pressure-2.md: sha256:b2030aeffba07050e8ad573ddf87486457c4a016a786bb326235bebd856f2016
     .agents/skills/systematic-debugging/test-pressure-3.md: sha256:96b50a52e2c7989c9cf20fb752c47c1e9a3a70dc362f8f7989f8f5b64dac7708
+    .agents/skills/test-driven-development/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/test-driven-development/SKILL.md: sha256:64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d
     .agents/skills/test-driven-development/writing-good-tests.md: sha256:51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1
+    .agents/skills/using-git-worktrees/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/using-git-worktrees/SKILL.md: sha256:8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd
+    .agents/skills/using-superpowers/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/using-superpowers/SKILL.md: sha256:82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba
     .agents/skills/using-superpowers/references/antigravity-tools.md: sha256:4880f6de3da4e32f9659ebe7a72b9e0ebfff04e028c2ed96173f86d0387a04c0
     .agents/skills/using-superpowers/references/claude-code-tools.md: sha256:21479a3fee27448cab8748a3b5687e53bb257883bda9c070426f9a1ab5cebf1b
@@ -908,8 +1040,11 @@ dependencies:
     .agents/skills/using-superpowers/references/hermes-tools.md: sha256:e2185c976a3c87503910e05e2aea58cc89bc8e569bb624b93df9958ac47a9190
     .agents/skills/using-superpowers/references/muse-tools.md: sha256:5a1da5c575fe18456ca71cd47ebfd8a38c745f8d82a67fe64d5b83080000eeb3
     .agents/skills/using-superpowers/references/pi-tools.md: sha256:703dbc83d23ecab9c6f388460c38abc482e9dee2fe6772a8c7a255152ad3a4d5
+    .agents/skills/verification-before-completion/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/verification-before-completion/SKILL.md: sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3
+    .agents/skills/writing-plans/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/writing-plans/SKILL.md: sha256:a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a
+    .agents/skills/writing-skills/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .agents/skills/writing-skills/SKILL.md: sha256:c68df82022633f1c92a28ea849a9d3954833f28ba44ec2e6bdd071851b7e0041
     .agents/skills/writing-skills/anthropic-best-practices.md: sha256:217629b356c09c9bd11017c9788e8fc654ca1b32c92d4a51cd490e16dd65e59a
     .agents/skills/writing-skills/examples/CLAUDE_MD_TESTING.md: sha256:0b379a3415e185d3c434b3ad283d8aa132f3022c2a4f210f168865b5986bcef0
@@ -993,6 +1128,7 @@ dependencies:
     .claude/skills/writing-skills/persuasion-principles.md: sha256:a51bc9bf75189ea73a27b3fb504a2fdfdb966fb1f7f1cdf03203230a216ccc03
     .claude/skills/writing-skills/render-graphs.js: sha256:c7f412cc629461c4d10287e668731874c0497707023e3e3f74a5355eb2cee196
     .claude/skills/writing-skills/testing-skills-with-subagents.md: sha256:c711346852c911b24a84aa161e0cff06a4cd7f4e2fa9e9c0a266cead5afcbade
+    .config/opencode/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/brainstorming/SKILL.md: sha256:a32d2255354775aa124855aa7100cf276bea096fff4ebb3a0edf57be216e6c72
     .config/opencode/skills/brainstorming/scripts/frame-template.html: sha256:6a8a4e58bd6a44b904e2e3c57de774481d909204597e1498de53f1b2fecc4c4e
     .config/opencode/skills/brainstorming/scripts/helper.js: sha256:43c6d69954a46ec34a2a262bcc62a9a7e83e839c739f199cb72646d397c686e3
@@ -1001,6 +1137,7 @@ dependencies:
     .config/opencode/skills/brainstorming/scripts/stop-server.sh: sha256:0b5ccbbd57f62d3ed88993f7940b5ee0e5c0fc9b21c550c623da4f6292e47daf
     .config/opencode/skills/brainstorming/spec-document-reviewer-prompt.md: sha256:95a0a195de9d984be2fffa95bab16fc8c563bc296a9cfc5e9c29cb3ece0d7457
     .config/opencode/skills/brainstorming/visual-companion.md: sha256:6ffcb038b53254bd31debaa15e12dcd4ff24bd63d690e0b644ac6396701cf2e2
+    .config/opencode/skills/diagnosing-superpowers/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/diagnosing-superpowers/SKILL.md: sha256:5a652f8132cc901eb5ca61f89157839f87a2f20aed037fc7a2b51051bc37cd19
     .config/opencode/skills/diagnosing-superpowers/prompts/analyst-common.md: sha256:88801c36070be2a54a8a9a29632b01ab21db053e2e76ee49b5252a9b74ca4090
     .config/opencode/skills/diagnosing-superpowers/prompts/cost-and-time.md: sha256:fe97a66d4db3b436816ef82694bda413b522b3a862dd41978da01e358fffecc4
@@ -1021,14 +1158,20 @@ dependencies:
     .config/opencode/skills/diagnosing-superpowers/templates/case.md: sha256:597892462be83bc478536ec91f7c285f6dd25d119c560734a3a180fe8471301d
     .config/opencode/skills/diagnosing-superpowers/templates/issue.md: sha256:8f28dbfe60602f77dda76d81815cb4e2dce7d3e2a93348890e1581be8310ac1f
     .config/opencode/skills/diagnosing-superpowers/templates/report.md: sha256:38295d0fd785e8608f330815c59ebd7047942002ec7085aecbed54681f56b0c1
+    .config/opencode/skills/dispatching-parallel-agents/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/dispatching-parallel-agents/SKILL.md: sha256:1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c
+    .config/opencode/skills/executing-plans/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/executing-plans/SKILL.md: sha256:137a941df0f98a9224c3f3008b8304e22a2cfb92eac56bc71bdd6451cede958b
     .config/opencode/skills/executing-plans/scripts/task-done: sha256:f704dc216e0602f95c601b9ee1113c9a55cc1c5f6e4d149dddfba0fd3ad1c314
     .config/opencode/skills/executing-plans/scripts/task-start: sha256:f833693c8fce3700fc9f841562d80f8015cd40f652c168a3405ac3e46947a1fe
+    .config/opencode/skills/finishing-a-development-branch/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/finishing-a-development-branch/SKILL.md: sha256:8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65
+    .config/opencode/skills/receiving-code-review/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/receiving-code-review/SKILL.md: sha256:091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438
+    .config/opencode/skills/requesting-code-review/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/requesting-code-review/SKILL.md: sha256:cfcee1b06774e7c0517f1e09be1a11f2d5680257072723e709ddbcf7e08b795a
     .config/opencode/skills/requesting-code-review/code-reviewer.md: sha256:82e370be6b3447523816286195571e4216ba56ba1ad6ad0e87862294c4c78dcb
+    .config/opencode/skills/subagent-driven-development/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/subagent-driven-development/SKILL.md: sha256:a30b88b7cd65602b864e3df29d0ce8955ba4eaa52dae197ce9425e84b16fac24
     .config/opencode/skills/subagent-driven-development/implementer-prompt.md: sha256:81dd9d5a3fb0b09b96b5829f03b9796842f3199ef7591d1ba1c2db2a515f64d0
     .config/opencode/skills/subagent-driven-development/re-review-prompt.md: sha256:0828a5e9cbb12ba49f14621dd8c3953c48c0fc383e75bb5494f055ed0d6d824f
@@ -1037,6 +1180,7 @@ dependencies:
     .config/opencode/skills/subagent-driven-development/scripts/task-brief: sha256:cc563538e09abf719b34ddf4b2fa7a65cf3b301729039dbfa923cb060f729146
     .config/opencode/skills/subagent-driven-development/task-reviewer-prompt.md: sha256:bfed55c8f19d0ff6ed57b0fe09127c92890e9311c6c73917129598826bf9ebe8
     .config/opencode/skills/systematic-debugging/CREATION-LOG.md: sha256:c24733a5b1821bd6bed1fc950261f0b9f4e90097e0bbb96459d8179713730789
+    .config/opencode/skills/systematic-debugging/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/systematic-debugging/SKILL.md: sha256:808fc5717aa88ad65efff312b11c186294d3e6ee301afb584e2f86599b137787
     .config/opencode/skills/systematic-debugging/condition-based-waiting-example.ts: sha256:40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e
     .config/opencode/skills/systematic-debugging/condition-based-waiting.md: sha256:e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26
@@ -1047,9 +1191,12 @@ dependencies:
     .config/opencode/skills/systematic-debugging/test-pressure-1.md: sha256:0b6a915db0054577819834c79be9eb614e97bddba10d73768e1fbe91cfed048a
     .config/opencode/skills/systematic-debugging/test-pressure-2.md: sha256:b2030aeffba07050e8ad573ddf87486457c4a016a786bb326235bebd856f2016
     .config/opencode/skills/systematic-debugging/test-pressure-3.md: sha256:96b50a52e2c7989c9cf20fb752c47c1e9a3a70dc362f8f7989f8f5b64dac7708
+    .config/opencode/skills/test-driven-development/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/test-driven-development/SKILL.md: sha256:64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d
     .config/opencode/skills/test-driven-development/writing-good-tests.md: sha256:51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1
+    .config/opencode/skills/using-git-worktrees/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/using-git-worktrees/SKILL.md: sha256:8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd
+    .config/opencode/skills/using-superpowers/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/using-superpowers/SKILL.md: sha256:82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba
     .config/opencode/skills/using-superpowers/references/antigravity-tools.md: sha256:4880f6de3da4e32f9659ebe7a72b9e0ebfff04e028c2ed96173f86d0387a04c0
     .config/opencode/skills/using-superpowers/references/claude-code-tools.md: sha256:21479a3fee27448cab8748a3b5687e53bb257883bda9c070426f9a1ab5cebf1b
@@ -1058,8 +1205,11 @@ dependencies:
     .config/opencode/skills/using-superpowers/references/hermes-tools.md: sha256:e2185c976a3c87503910e05e2aea58cc89bc8e569bb624b93df9958ac47a9190
     .config/opencode/skills/using-superpowers/references/muse-tools.md: sha256:5a1da5c575fe18456ca71cd47ebfd8a38c745f8d82a67fe64d5b83080000eeb3
     .config/opencode/skills/using-superpowers/references/pi-tools.md: sha256:703dbc83d23ecab9c6f388460c38abc482e9dee2fe6772a8c7a255152ad3a4d5
+    .config/opencode/skills/verification-before-completion/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/verification-before-completion/SKILL.md: sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3
+    .config/opencode/skills/writing-plans/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/writing-plans/SKILL.md: sha256:a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a
+    .config/opencode/skills/writing-skills/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
     .config/opencode/skills/writing-skills/SKILL.md: sha256:7a4f698216baac4fc9adc751bdd126f94c2afe20d7bbe694e8f80060731ce797
     .config/opencode/skills/writing-skills/anthropic-best-practices.md: sha256:217629b356c09c9bd11017c9788e8fc654ca1b32c92d4a51cd490e16dd65e59a
     .config/opencode/skills/writing-skills/examples/CLAUDE_MD_TESTING.md: sha256:0b379a3415e185d3c434b3ad283d8aa132f3022c2a4f210f168865b5986bcef0
@@ -1070,6 +1220,9 @@ dependencies:
     .gemini/hooks/superpowers/hooks/run-hook.cmd: sha256:d3d9c6199678dab2858e60509dde5e7414f13c2a2b5e48a38b1d368b6e1d6abb
     .gemini/hooks/superpowers/hooks/session-start: sha256:5e92229e49d7cff5e0355ab84b0bceb0d27d53c565b33210132ce6e413ee9665
   content_hash: sha256:38c6719d1e0a9b5e3079493255de574e9bdfa501dda3533837589922116d0cf3
+  target_subset:
+  - agent-skills
+  - opencode
   declared_license: MIT
   carried_licenses:
   - path: .apm/skills/brainstorming/LICENSE
@@ -1167,7 +1320,7 @@ deployments:
   target: claude
   value: .claude/hooks/superpowers/hooks/run-hook.cmd
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1176,7 +1329,7 @@ deployments:
   target: claude
   value: .claude/hooks/superpowers/hooks/session-start
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1185,7 +1338,7 @@ deployments:
   target: claude
   value: .claude/skills/brainstorming
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1194,7 +1347,7 @@ deployments:
   target: claude
   value: .claude/skills/brainstorming/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1203,7 +1356,7 @@ deployments:
   target: claude
   value: .claude/skills/brainstorming/scripts/frame-template.html
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1212,7 +1365,7 @@ deployments:
   target: claude
   value: .claude/skills/brainstorming/scripts/helper.js
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1221,7 +1374,7 @@ deployments:
   target: claude
   value: .claude/skills/brainstorming/scripts/server.cjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1230,7 +1383,7 @@ deployments:
   target: claude
   value: .claude/skills/brainstorming/scripts/start-server.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1239,7 +1392,7 @@ deployments:
   target: claude
   value: .claude/skills/brainstorming/scripts/stop-server.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1248,7 +1401,7 @@ deployments:
   target: claude
   value: .claude/skills/brainstorming/spec-document-reviewer-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1257,7 +1410,7 @@ deployments:
   target: claude
   value: .claude/skills/brainstorming/visual-companion.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1266,7 +1419,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-bugs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
@@ -1275,7 +1428,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-bugs/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
@@ -1284,7 +1437,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-bugs/agents/openai.yaml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
@@ -1293,7 +1446,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-bugs/scripts/hitl-loop.template.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
@@ -1302,7 +1455,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1311,7 +1464,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1320,7 +1473,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/prompts/analyst-common.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1329,7 +1482,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/prompts/cost-and-time.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1338,7 +1491,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/prompts/plan-adherence.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1347,7 +1500,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/prompts/quality-evidence.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1356,7 +1509,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/prompts/repeated-work.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1365,7 +1518,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/prompts/request-conflicts.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1374,7 +1527,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/prompts/scrub-audit.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1383,7 +1536,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/prompts/scrub.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1392,7 +1545,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/prompts/similar-session.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1401,7 +1554,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/prompts/skill-timeline.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1410,7 +1563,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/prompts/stumbles.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1419,7 +1572,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/references/context-safety.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1428,7 +1581,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/references/github-issues.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1437,7 +1590,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/references/redaction-policy.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1446,7 +1599,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/references/session-discovery.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1455,7 +1608,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/templates/bundle-README.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1464,7 +1617,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/templates/case.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1473,7 +1626,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/templates/issue.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1482,7 +1635,7 @@ deployments:
   target: claude
   value: .claude/skills/diagnosing-superpowers/templates/report.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1491,7 +1644,7 @@ deployments:
   target: claude
   value: .claude/skills/dispatching-parallel-agents
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1500,7 +1653,7 @@ deployments:
   target: claude
   value: .claude/skills/dispatching-parallel-agents/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1509,7 +1662,7 @@ deployments:
   target: claude
   value: .claude/skills/doc-coauthoring
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/doc-coauthoring
   active_owner: anthropics/skills/skills/doc-coauthoring
@@ -1518,7 +1671,7 @@ deployments:
   target: claude
   value: .claude/skills/doc-coauthoring/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/doc-coauthoring
   active_owner: anthropics/skills/skills/doc-coauthoring
@@ -1527,7 +1680,7 @@ deployments:
   target: claude
   value: .claude/skills/executing-plans
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1536,7 +1689,7 @@ deployments:
   target: claude
   value: .claude/skills/executing-plans/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1545,7 +1698,7 @@ deployments:
   target: claude
   value: .claude/skills/executing-plans/scripts/task-done
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1554,7 +1707,7 @@ deployments:
   target: claude
   value: .claude/skills/executing-plans/scripts/task-start
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1563,7 +1716,7 @@ deployments:
   target: claude
   value: .claude/skills/finishing-a-development-branch
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1572,7 +1725,7 @@ deployments:
   target: claude
   value: .claude/skills/finishing-a-development-branch/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1581,7 +1734,7 @@ deployments:
   target: claude
   value: .claude/skills/frontend-design
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/frontend-design
   active_owner: anthropics/skills/skills/frontend-design
@@ -1590,7 +1743,7 @@ deployments:
   target: claude
   value: .claude/skills/frontend-design/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/frontend-design
   active_owner: anthropics/skills/skills/frontend-design
@@ -1599,7 +1752,7 @@ deployments:
   target: claude
   value: .claude/skills/frontend-design/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/frontend-design
   active_owner: anthropics/skills/skills/frontend-design
@@ -1608,7 +1761,7 @@ deployments:
   target: claude
   value: .claude/skills/grill-with-docs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/grill-with-docs
   active_owner: mattpocock/skills/skills/engineering/grill-with-docs
@@ -1617,7 +1770,7 @@ deployments:
   target: claude
   value: .claude/skills/grill-with-docs/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/grill-with-docs
   active_owner: mattpocock/skills/skills/engineering/grill-with-docs
@@ -1626,7 +1779,7 @@ deployments:
   target: claude
   value: .claude/skills/grill-with-docs/agents/openai.yaml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/grill-with-docs
   active_owner: mattpocock/skills/skills/engineering/grill-with-docs
@@ -1635,7 +1788,7 @@ deployments:
   target: claude
   value: .claude/skills/mcp-builder
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -1644,7 +1797,7 @@ deployments:
   target: claude
   value: .claude/skills/mcp-builder/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -1653,7 +1806,7 @@ deployments:
   target: claude
   value: .claude/skills/mcp-builder/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -1662,7 +1815,7 @@ deployments:
   target: claude
   value: .claude/skills/mcp-builder/reference/evaluation.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -1671,7 +1824,7 @@ deployments:
   target: claude
   value: .claude/skills/mcp-builder/reference/mcp_best_practices.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -1680,7 +1833,7 @@ deployments:
   target: claude
   value: .claude/skills/mcp-builder/reference/node_mcp_server.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -1689,7 +1842,7 @@ deployments:
   target: claude
   value: .claude/skills/mcp-builder/reference/python_mcp_server.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -1698,7 +1851,7 @@ deployments:
   target: claude
   value: .claude/skills/mcp-builder/scripts/connections.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -1707,7 +1860,7 @@ deployments:
   target: claude
   value: .claude/skills/mcp-builder/scripts/evaluation.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -1716,7 +1869,7 @@ deployments:
   target: claude
   value: .claude/skills/mcp-builder/scripts/example_evaluation.xml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -1725,7 +1878,7 @@ deployments:
   target: claude
   value: .claude/skills/mcp-builder/scripts/requirements.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -1734,7 +1887,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1743,7 +1896,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1752,7 +1905,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1761,7 +1914,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/forms.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1770,7 +1923,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/reference.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1779,7 +1932,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/scripts/check_bounding_boxes.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1788,7 +1941,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/scripts/check_fillable_fields.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1797,7 +1950,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/scripts/convert_pdf_to_images.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1806,7 +1959,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/scripts/create_validation_image.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1815,7 +1968,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/scripts/extract_form_field_info.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1824,7 +1977,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/scripts/extract_form_structure.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1833,7 +1986,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/scripts/fill_fillable_fields.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1842,7 +1995,7 @@ deployments:
   target: claude
   value: .claude/skills/pdf/scripts/fill_pdf_form_with_annotations.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -1851,7 +2004,7 @@ deployments:
   target: claude
   value: .claude/skills/receiving-code-review
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1860,7 +2013,7 @@ deployments:
   target: claude
   value: .claude/skills/receiving-code-review/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1869,7 +2022,7 @@ deployments:
   target: claude
   value: .claude/skills/requesting-code-review
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1878,7 +2031,7 @@ deployments:
   target: claude
   value: .claude/skills/requesting-code-review/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1887,7 +2040,7 @@ deployments:
   target: claude
   value: .claude/skills/requesting-code-review/code-reviewer.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -1896,7 +2049,7 @@ deployments:
   target: claude
   value: .claude/skills/review-and-refactor
   runtime: null
-  scope: project
+  scope: user
   owners:
   - github/awesome-copilot/skills/review-and-refactor
   active_owner: github/awesome-copilot/skills/review-and-refactor
@@ -1905,7 +2058,7 @@ deployments:
   target: claude
   value: .claude/skills/review-and-refactor/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - github/awesome-copilot/skills/review-and-refactor
   active_owner: github/awesome-copilot/skills/review-and-refactor
@@ -1914,7 +2067,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -1923,7 +2076,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -1932,7 +2085,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -1941,7 +2094,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/agents/analyzer.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -1950,7 +2103,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/agents/comparator.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -1959,7 +2112,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/agents/grader.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -1968,7 +2121,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/assets/eval_review.html
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -1977,7 +2130,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/eval-viewer/generate_review.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -1986,7 +2139,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/eval-viewer/viewer.html
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -1995,7 +2148,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/references/schemas.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -2004,7 +2157,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/scripts/__init__.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -2013,7 +2166,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/scripts/aggregate_benchmark.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -2022,7 +2175,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/scripts/generate_report.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -2031,7 +2184,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/scripts/improve_description.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -2040,7 +2193,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/scripts/package_skill.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -2049,7 +2202,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/scripts/quick_validate.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -2058,7 +2211,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/scripts/run_eval.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -2067,7 +2220,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/scripts/run_loop.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -2076,7 +2229,7 @@ deployments:
   target: claude
   value: .claude/skills/skill-creator/scripts/utils.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -2085,7 +2238,7 @@ deployments:
   target: claude
   value: .claude/skills/subagent-driven-development
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2094,7 +2247,7 @@ deployments:
   target: claude
   value: .claude/skills/subagent-driven-development/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2103,7 +2256,7 @@ deployments:
   target: claude
   value: .claude/skills/subagent-driven-development/implementer-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2112,7 +2265,7 @@ deployments:
   target: claude
   value: .claude/skills/subagent-driven-development/re-review-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2121,7 +2274,7 @@ deployments:
   target: claude
   value: .claude/skills/subagent-driven-development/scripts/review-package
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2130,7 +2283,7 @@ deployments:
   target: claude
   value: .claude/skills/subagent-driven-development/scripts/sdd-workspace
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2139,7 +2292,7 @@ deployments:
   target: claude
   value: .claude/skills/subagent-driven-development/scripts/task-brief
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2148,7 +2301,7 @@ deployments:
   target: claude
   value: .claude/skills/subagent-driven-development/task-reviewer-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2157,7 +2310,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2166,7 +2319,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging/CREATION-LOG.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2175,7 +2328,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2184,7 +2337,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging/condition-based-waiting-example.ts
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2193,7 +2346,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging/condition-based-waiting.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2202,7 +2355,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging/defense-in-depth.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2211,7 +2364,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging/find-polluter.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2220,7 +2373,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging/root-cause-tracing.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2229,7 +2382,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging/test-academic.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2238,7 +2391,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging/test-pressure-1.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2247,7 +2400,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging/test-pressure-2.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2256,7 +2409,7 @@ deployments:
   target: claude
   value: .claude/skills/systematic-debugging/test-pressure-3.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2265,7 +2418,7 @@ deployments:
   target: claude
   value: .claude/skills/tdd
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -2274,7 +2427,7 @@ deployments:
   target: claude
   value: .claude/skills/tdd/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -2283,7 +2436,7 @@ deployments:
   target: claude
   value: .claude/skills/tdd/agents/openai.yaml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -2292,7 +2445,7 @@ deployments:
   target: claude
   value: .claude/skills/tdd/mocking.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -2301,7 +2454,7 @@ deployments:
   target: claude
   value: .claude/skills/tdd/tests.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -2310,7 +2463,7 @@ deployments:
   target: claude
   value: .claude/skills/test-driven-development
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2319,7 +2472,7 @@ deployments:
   target: claude
   value: .claude/skills/test-driven-development/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2328,7 +2481,7 @@ deployments:
   target: claude
   value: .claude/skills/test-driven-development/writing-good-tests.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2337,7 +2490,7 @@ deployments:
   target: claude
   value: .claude/skills/use-modern-go
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -2346,7 +2499,7 @@ deployments:
   target: claude
   value: .claude/skills/use-modern-go/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -2355,7 +2508,7 @@ deployments:
   target: claude
   value: .claude/skills/use-modern-go/scripts/VERSION
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -2364,7 +2517,7 @@ deployments:
   target: claude
   value: .claude/skills/use-modern-go/scripts/run-tool.ps1
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -2373,7 +2526,7 @@ deployments:
   target: claude
   value: .claude/skills/use-modern-go/scripts/run-tool.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -2382,7 +2535,7 @@ deployments:
   target: claude
   value: .claude/skills/using-git-worktrees
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2391,7 +2544,7 @@ deployments:
   target: claude
   value: .claude/skills/using-git-worktrees/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2400,7 +2553,7 @@ deployments:
   target: claude
   value: .claude/skills/using-superpowers
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2409,7 +2562,7 @@ deployments:
   target: claude
   value: .claude/skills/using-superpowers/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2418,7 +2571,7 @@ deployments:
   target: claude
   value: .claude/skills/using-superpowers/references/antigravity-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2427,7 +2580,7 @@ deployments:
   target: claude
   value: .claude/skills/using-superpowers/references/claude-code-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2436,7 +2589,7 @@ deployments:
   target: claude
   value: .claude/skills/using-superpowers/references/codex-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2445,7 +2598,7 @@ deployments:
   target: claude
   value: .claude/skills/using-superpowers/references/gemini-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2454,7 +2607,7 @@ deployments:
   target: claude
   value: .claude/skills/using-superpowers/references/hermes-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2463,7 +2616,7 @@ deployments:
   target: claude
   value: .claude/skills/using-superpowers/references/muse-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2472,7 +2625,7 @@ deployments:
   target: claude
   value: .claude/skills/using-superpowers/references/pi-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2481,7 +2634,7 @@ deployments:
   target: claude
   value: .claude/skills/verification-before-completion
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2490,7 +2643,7 @@ deployments:
   target: claude
   value: .claude/skills/verification-before-completion/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2499,7 +2652,7 @@ deployments:
   target: claude
   value: .claude/skills/webapp-testing
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -2508,7 +2661,7 @@ deployments:
   target: claude
   value: .claude/skills/webapp-testing/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -2517,7 +2670,7 @@ deployments:
   target: claude
   value: .claude/skills/webapp-testing/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -2526,7 +2679,7 @@ deployments:
   target: claude
   value: .claude/skills/webapp-testing/examples/console_logging.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -2535,7 +2688,7 @@ deployments:
   target: claude
   value: .claude/skills/webapp-testing/examples/element_discovery.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -2544,7 +2697,7 @@ deployments:
   target: claude
   value: .claude/skills/webapp-testing/examples/static_html_automation.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -2553,7 +2706,7 @@ deployments:
   target: claude
   value: .claude/skills/webapp-testing/scripts/with_server.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -2562,7 +2715,7 @@ deployments:
   target: claude
   value: .claude/skills/writing-plans
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2571,7 +2724,7 @@ deployments:
   target: claude
   value: .claude/skills/writing-plans/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2580,7 +2733,7 @@ deployments:
   target: claude
   value: .claude/skills/writing-skills
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2589,7 +2742,7 @@ deployments:
   target: claude
   value: .claude/skills/writing-skills/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2598,7 +2751,7 @@ deployments:
   target: claude
   value: .claude/skills/writing-skills/anthropic-best-practices.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2607,7 +2760,7 @@ deployments:
   target: claude
   value: .claude/skills/writing-skills/examples/CLAUDE_MD_TESTING.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2616,7 +2769,7 @@ deployments:
   target: claude
   value: .claude/skills/writing-skills/graphviz-conventions.dot
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2625,7 +2778,7 @@ deployments:
   target: claude
   value: .claude/skills/writing-skills/persuasion-principles.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2634,7 +2787,7 @@ deployments:
   target: claude
   value: .claude/skills/writing-skills/render-graphs.js
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2643,7 +2796,7 @@ deployments:
   target: claude
   value: .claude/skills/writing-skills/testing-skills-with-subagents.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2652,16 +2805,25 @@ deployments:
   target: gemini
   value: .agents/skills/brainstorming
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/brainstorming/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/brainstorming/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2670,7 +2832,7 @@ deployments:
   target: gemini
   value: .agents/skills/brainstorming/scripts/frame-template.html
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2679,7 +2841,7 @@ deployments:
   target: gemini
   value: .agents/skills/brainstorming/scripts/helper.js
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2688,7 +2850,7 @@ deployments:
   target: gemini
   value: .agents/skills/brainstorming/scripts/server.cjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2697,7 +2859,7 @@ deployments:
   target: gemini
   value: .agents/skills/brainstorming/scripts/start-server.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2706,7 +2868,7 @@ deployments:
   target: gemini
   value: .agents/skills/brainstorming/scripts/stop-server.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2715,7 +2877,7 @@ deployments:
   target: gemini
   value: .agents/skills/brainstorming/spec-document-reviewer-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2724,7 +2886,7 @@ deployments:
   target: gemini
   value: .agents/skills/brainstorming/visual-companion.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2733,16 +2895,25 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-bugs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/diagnosing-bugs/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/engineering/diagnosing-bugs
+  active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
+  content_hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- kind: project-relative
+  target: gemini
   value: .agents/skills/diagnosing-bugs/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
@@ -2751,7 +2922,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-bugs/agents/openai.yaml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
@@ -2760,7 +2931,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
@@ -2769,16 +2940,25 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/diagnosing-superpowers/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/diagnosing-superpowers/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2787,7 +2967,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/prompts/analyst-common.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2796,7 +2976,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/prompts/cost-and-time.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2805,7 +2985,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/prompts/plan-adherence.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2814,7 +2994,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/prompts/quality-evidence.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2823,7 +3003,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/prompts/repeated-work.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2832,7 +3012,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/prompts/request-conflicts.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2841,7 +3021,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/prompts/scrub-audit.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2850,7 +3030,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/prompts/scrub.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2859,7 +3039,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/prompts/similar-session.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2868,7 +3048,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/prompts/skill-timeline.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2877,7 +3057,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/prompts/stumbles.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2886,7 +3066,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/references/context-safety.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2895,7 +3075,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/references/github-issues.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2904,7 +3084,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/references/redaction-policy.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2913,7 +3093,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/references/session-discovery.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2922,7 +3102,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/templates/bundle-README.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2931,7 +3111,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/templates/case.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2940,7 +3120,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/templates/issue.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2949,7 +3129,7 @@ deployments:
   target: gemini
   value: .agents/skills/diagnosing-superpowers/templates/report.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2958,16 +3138,25 @@ deployments:
   target: gemini
   value: .agents/skills/dispatching-parallel-agents
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/dispatching-parallel-agents/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/dispatching-parallel-agents/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -2976,7 +3165,7 @@ deployments:
   target: gemini
   value: .agents/skills/doc-coauthoring
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/doc-coauthoring
   active_owner: anthropics/skills/skills/doc-coauthoring
@@ -2985,7 +3174,7 @@ deployments:
   target: gemini
   value: .agents/skills/doc-coauthoring/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/doc-coauthoring
   active_owner: anthropics/skills/skills/doc-coauthoring
@@ -2994,16 +3183,25 @@ deployments:
   target: gemini
   value: .agents/skills/executing-plans
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/executing-plans/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/executing-plans/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3012,7 +3210,7 @@ deployments:
   target: gemini
   value: .agents/skills/executing-plans/scripts/task-done
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3021,7 +3219,7 @@ deployments:
   target: gemini
   value: .agents/skills/executing-plans/scripts/task-start
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3030,16 +3228,25 @@ deployments:
   target: gemini
   value: .agents/skills/finishing-a-development-branch
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/finishing-a-development-branch/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/finishing-a-development-branch/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3048,7 +3255,7 @@ deployments:
   target: gemini
   value: .agents/skills/frontend-design
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/frontend-design
   active_owner: anthropics/skills/skills/frontend-design
@@ -3057,7 +3264,7 @@ deployments:
   target: gemini
   value: .agents/skills/frontend-design/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/frontend-design
   active_owner: anthropics/skills/skills/frontend-design
@@ -3066,25 +3273,61 @@ deployments:
   target: gemini
   value: .agents/skills/frontend-design/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/frontend-design
   active_owner: anthropics/skills/skills/frontend-design
   content_hash: sha256:d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3
 - kind: project-relative
   target: gemini
+  value: .agents/skills/git-worktree-workflow
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/git-worktree-workflow
+  active_owner: ~/.apm/skills/git-worktree-workflow
+  content_hash: null
+- kind: project-relative
+  target: gemini
+  value: .agents/skills/git-worktree-workflow/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/git-worktree-workflow
+  active_owner: ~/.apm/skills/git-worktree-workflow
+  content_hash: sha256:3c27bdbe04461f6984fe2d6894c6fd9ab3f41d33b67634c0efb8db82540f8479
+- kind: project-relative
+  target: gemini
+  value: .agents/skills/git-worktree-workflow/references/setup-and-cleanup.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/git-worktree-workflow
+  active_owner: ~/.apm/skills/git-worktree-workflow
+  content_hash: sha256:dc94cd6485dbfd1feaf73b84c6b5842ccfe520ffd423d5a20f2ff5737510c482
+- kind: project-relative
+  target: gemini
   value: .agents/skills/grill-with-docs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/grill-with-docs
   active_owner: mattpocock/skills/skills/engineering/grill-with-docs
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/grill-with-docs/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/engineering/grill-with-docs
+  active_owner: mattpocock/skills/skills/engineering/grill-with-docs
+  content_hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- kind: project-relative
+  target: gemini
   value: .agents/skills/grill-with-docs/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/grill-with-docs
   active_owner: mattpocock/skills/skills/engineering/grill-with-docs
@@ -3093,16 +3336,43 @@ deployments:
   target: gemini
   value: .agents/skills/grill-with-docs/agents/openai.yaml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/grill-with-docs
   active_owner: mattpocock/skills/skills/engineering/grill-with-docs
   content_hash: sha256:94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9
 - kind: project-relative
   target: gemini
+  value: .agents/skills/impl-review-loop
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/impl-review-loop
+  active_owner: ~/.apm/skills/impl-review-loop
+  content_hash: null
+- kind: project-relative
+  target: gemini
+  value: .agents/skills/impl-review-loop/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/impl-review-loop
+  active_owner: ~/.apm/skills/impl-review-loop
+  content_hash: sha256:d58747e3bb8b6142dd8dc804f5bc64f9ef983549d26c243dc4dd2c48cbce6793
+- kind: project-relative
+  target: gemini
+  value: .agents/skills/impl-review-loop/references/reviewer-prompt.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/impl-review-loop
+  active_owner: ~/.apm/skills/impl-review-loop
+  content_hash: sha256:6ba1afd4643e80e62cd3b9a6401c6619ada819a7cb92c0b206bb35ce06eedd61
+- kind: project-relative
+  target: gemini
   value: .agents/skills/mcp-builder
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -3111,7 +3381,7 @@ deployments:
   target: gemini
   value: .agents/skills/mcp-builder/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -3120,7 +3390,7 @@ deployments:
   target: gemini
   value: .agents/skills/mcp-builder/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -3129,7 +3399,7 @@ deployments:
   target: gemini
   value: .agents/skills/mcp-builder/reference/evaluation.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -3138,7 +3408,7 @@ deployments:
   target: gemini
   value: .agents/skills/mcp-builder/reference/mcp_best_practices.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -3147,7 +3417,7 @@ deployments:
   target: gemini
   value: .agents/skills/mcp-builder/reference/node_mcp_server.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -3156,7 +3426,7 @@ deployments:
   target: gemini
   value: .agents/skills/mcp-builder/reference/python_mcp_server.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -3165,7 +3435,7 @@ deployments:
   target: gemini
   value: .agents/skills/mcp-builder/scripts/connections.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -3174,7 +3444,7 @@ deployments:
   target: gemini
   value: .agents/skills/mcp-builder/scripts/evaluation.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -3183,7 +3453,7 @@ deployments:
   target: gemini
   value: .agents/skills/mcp-builder/scripts/example_evaluation.xml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -3192,7 +3462,7 @@ deployments:
   target: gemini
   value: .agents/skills/mcp-builder/scripts/requirements.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -3201,7 +3471,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3210,7 +3480,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3219,7 +3489,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3228,7 +3498,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/forms.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3237,7 +3507,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/reference.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3246,7 +3516,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/scripts/check_bounding_boxes.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3255,7 +3525,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/scripts/check_fillable_fields.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3264,7 +3534,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/scripts/convert_pdf_to_images.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3273,7 +3543,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/scripts/create_validation_image.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3282,7 +3552,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/scripts/extract_form_field_info.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3291,7 +3561,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/scripts/extract_form_structure.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3300,7 +3570,7 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/scripts/fill_fillable_fields.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -3309,25 +3579,88 @@ deployments:
   target: gemini
   value: .agents/skills/pdf/scripts/fill_pdf_form_with_annotations.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
   content_hash: sha256:8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd
 - kind: project-relative
   target: gemini
+  value: .agents/skills/plan-review-loop
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/plan-review-loop
+  active_owner: ~/.apm/skills/plan-review-loop
+  content_hash: null
+- kind: project-relative
+  target: gemini
+  value: .agents/skills/plan-review-loop/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/plan-review-loop
+  active_owner: ~/.apm/skills/plan-review-loop
+  content_hash: sha256:d6ccb28e8887f10776c65dc2d8f227ba99dd68e85bc34beffc0f632faf27e270
+- kind: project-relative
+  target: gemini
+  value: .agents/skills/plan-review-loop/references/reviewer-prompt.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/plan-review-loop
+  active_owner: ~/.apm/skills/plan-review-loop
+  content_hash: sha256:1a4c125c4b435bb4353686b35ca6ff1d021746473506d18e124feea14226ffa9
+- kind: project-relative
+  target: gemini
+  value: .agents/skills/pr-create
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/pr-create
+  active_owner: ~/.apm/skills/pr-create
+  content_hash: null
+- kind: project-relative
+  target: gemini
+  value: .agents/skills/pr-create/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/pr-create
+  active_owner: ~/.apm/skills/pr-create
+  content_hash: sha256:df510a676d10d2dcef2e80c6441ca595814af387b31c6ff9dc1a7c74cf8fd37c
+- kind: project-relative
+  target: gemini
+  value: .agents/skills/pr-create/references/reviewer-prompt.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/pr-create
+  active_owner: ~/.apm/skills/pr-create
+  content_hash: sha256:5a902184e109e7293008f111d7f10ed08113c6375b6603a3631d51fb754b4de8
+- kind: project-relative
+  target: gemini
   value: .agents/skills/receiving-code-review
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/receiving-code-review/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/receiving-code-review/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3336,16 +3669,25 @@ deployments:
   target: gemini
   value: .agents/skills/requesting-code-review
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/requesting-code-review/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/requesting-code-review/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3354,7 +3696,7 @@ deployments:
   target: gemini
   value: .agents/skills/requesting-code-review/code-reviewer.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3363,16 +3705,25 @@ deployments:
   target: gemini
   value: .agents/skills/review-and-refactor
   runtime: null
-  scope: project
+  scope: user
   owners:
   - github/awesome-copilot/skills/review-and-refactor
   active_owner: github/awesome-copilot/skills/review-and-refactor
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/review-and-refactor/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - github/awesome-copilot/skills/review-and-refactor
+  active_owner: github/awesome-copilot/skills/review-and-refactor
+  content_hash: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
+- kind: project-relative
+  target: gemini
   value: .agents/skills/review-and-refactor/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - github/awesome-copilot/skills/review-and-refactor
   active_owner: github/awesome-copilot/skills/review-and-refactor
@@ -3381,7 +3732,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3390,7 +3741,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3399,7 +3750,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3408,7 +3759,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/agents/analyzer.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3417,7 +3768,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/agents/comparator.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3426,7 +3777,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/agents/grader.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3435,7 +3786,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/assets/eval_review.html
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3444,7 +3795,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/eval-viewer/generate_review.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3453,7 +3804,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/eval-viewer/viewer.html
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3462,7 +3813,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/references/schemas.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3471,7 +3822,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/scripts/__init__.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3480,7 +3831,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/scripts/aggregate_benchmark.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3489,7 +3840,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/scripts/generate_report.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3498,7 +3849,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/scripts/improve_description.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3507,7 +3858,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/scripts/package_skill.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3516,7 +3867,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/scripts/quick_validate.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3525,7 +3876,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/scripts/run_eval.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3534,7 +3885,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/scripts/run_loop.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3543,7 +3894,7 @@ deployments:
   target: gemini
   value: .agents/skills/skill-creator/scripts/utils.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -3552,16 +3903,25 @@ deployments:
   target: gemini
   value: .agents/skills/subagent-driven-development
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/subagent-driven-development/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/subagent-driven-development/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3570,7 +3930,7 @@ deployments:
   target: gemini
   value: .agents/skills/subagent-driven-development/implementer-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3579,7 +3939,7 @@ deployments:
   target: gemini
   value: .agents/skills/subagent-driven-development/re-review-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3588,7 +3948,7 @@ deployments:
   target: gemini
   value: .agents/skills/subagent-driven-development/scripts/review-package
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3597,7 +3957,7 @@ deployments:
   target: gemini
   value: .agents/skills/subagent-driven-development/scripts/sdd-workspace
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3606,7 +3966,7 @@ deployments:
   target: gemini
   value: .agents/skills/subagent-driven-development/scripts/task-brief
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3615,7 +3975,7 @@ deployments:
   target: gemini
   value: .agents/skills/subagent-driven-development/task-reviewer-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3624,7 +3984,7 @@ deployments:
   target: gemini
   value: .agents/skills/systematic-debugging
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3633,16 +3993,25 @@ deployments:
   target: gemini
   value: .agents/skills/systematic-debugging/CREATION-LOG.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: sha256:c24733a5b1821bd6bed1fc950261f0b9f4e90097e0bbb96459d8179713730789
 - kind: project-relative
   target: gemini
+  value: .agents/skills/systematic-debugging/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/systematic-debugging/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3651,7 +4020,7 @@ deployments:
   target: gemini
   value: .agents/skills/systematic-debugging/condition-based-waiting-example.ts
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3660,7 +4029,7 @@ deployments:
   target: gemini
   value: .agents/skills/systematic-debugging/condition-based-waiting.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3669,7 +4038,7 @@ deployments:
   target: gemini
   value: .agents/skills/systematic-debugging/defense-in-depth.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3678,7 +4047,7 @@ deployments:
   target: gemini
   value: .agents/skills/systematic-debugging/find-polluter.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3687,7 +4056,7 @@ deployments:
   target: gemini
   value: .agents/skills/systematic-debugging/root-cause-tracing.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3696,7 +4065,7 @@ deployments:
   target: gemini
   value: .agents/skills/systematic-debugging/test-academic.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3705,7 +4074,7 @@ deployments:
   target: gemini
   value: .agents/skills/systematic-debugging/test-pressure-1.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3714,7 +4083,7 @@ deployments:
   target: gemini
   value: .agents/skills/systematic-debugging/test-pressure-2.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3723,7 +4092,7 @@ deployments:
   target: gemini
   value: .agents/skills/systematic-debugging/test-pressure-3.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3732,16 +4101,25 @@ deployments:
   target: gemini
   value: .agents/skills/tdd
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/tdd/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/engineering/tdd
+  active_owner: mattpocock/skills/skills/engineering/tdd
+  content_hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- kind: project-relative
+  target: gemini
   value: .agents/skills/tdd/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -3750,7 +4128,7 @@ deployments:
   target: gemini
   value: .agents/skills/tdd/agents/openai.yaml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -3759,7 +4137,7 @@ deployments:
   target: gemini
   value: .agents/skills/tdd/mocking.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -3768,7 +4146,7 @@ deployments:
   target: gemini
   value: .agents/skills/tdd/tests.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -3777,16 +4155,25 @@ deployments:
   target: gemini
   value: .agents/skills/test-driven-development
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/test-driven-development/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/test-driven-development/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3795,7 +4182,7 @@ deployments:
   target: gemini
   value: .agents/skills/test-driven-development/writing-good-tests.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3804,16 +4191,25 @@ deployments:
   target: gemini
   value: .agents/skills/use-modern-go
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/use-modern-go/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
+  active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
+  content_hash: sha256:304264c63c5fb4cf3bc22746f1fd8958fc34f69cf1a389f7c7b2182985691bfd
+- kind: project-relative
+  target: gemini
   value: .agents/skills/use-modern-go/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -3822,7 +4218,7 @@ deployments:
   target: gemini
   value: .agents/skills/use-modern-go/scripts/VERSION
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -3831,7 +4227,7 @@ deployments:
   target: gemini
   value: .agents/skills/use-modern-go/scripts/run-tool.ps1
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -3840,7 +4236,7 @@ deployments:
   target: gemini
   value: .agents/skills/use-modern-go/scripts/run-tool.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -3849,16 +4245,25 @@ deployments:
   target: gemini
   value: .agents/skills/using-git-worktrees
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/using-git-worktrees/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/using-git-worktrees/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3867,16 +4272,25 @@ deployments:
   target: gemini
   value: .agents/skills/using-superpowers
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/using-superpowers/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/using-superpowers/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3885,7 +4299,7 @@ deployments:
   target: gemini
   value: .agents/skills/using-superpowers/references/antigravity-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3894,7 +4308,7 @@ deployments:
   target: gemini
   value: .agents/skills/using-superpowers/references/claude-code-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3903,7 +4317,7 @@ deployments:
   target: gemini
   value: .agents/skills/using-superpowers/references/codex-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3912,7 +4326,7 @@ deployments:
   target: gemini
   value: .agents/skills/using-superpowers/references/gemini-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3921,7 +4335,7 @@ deployments:
   target: gemini
   value: .agents/skills/using-superpowers/references/hermes-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3930,7 +4344,7 @@ deployments:
   target: gemini
   value: .agents/skills/using-superpowers/references/muse-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3939,7 +4353,7 @@ deployments:
   target: gemini
   value: .agents/skills/using-superpowers/references/pi-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3948,16 +4362,25 @@ deployments:
   target: gemini
   value: .agents/skills/verification-before-completion
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/verification-before-completion/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/verification-before-completion/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -3966,7 +4389,7 @@ deployments:
   target: gemini
   value: .agents/skills/webapp-testing
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -3975,7 +4398,7 @@ deployments:
   target: gemini
   value: .agents/skills/webapp-testing/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -3984,7 +4407,7 @@ deployments:
   target: gemini
   value: .agents/skills/webapp-testing/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -3993,7 +4416,7 @@ deployments:
   target: gemini
   value: .agents/skills/webapp-testing/examples/console_logging.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -4002,7 +4425,7 @@ deployments:
   target: gemini
   value: .agents/skills/webapp-testing/examples/element_discovery.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -4011,7 +4434,7 @@ deployments:
   target: gemini
   value: .agents/skills/webapp-testing/examples/static_html_automation.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -4020,7 +4443,7 @@ deployments:
   target: gemini
   value: .agents/skills/webapp-testing/scripts/with_server.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -4029,16 +4452,25 @@ deployments:
   target: gemini
   value: .agents/skills/writing-plans
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/writing-plans/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/writing-plans/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4047,16 +4479,25 @@ deployments:
   target: gemini
   value: .agents/skills/writing-skills
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: gemini
+  value: .agents/skills/writing-skills/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: gemini
   value: .agents/skills/writing-skills/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4065,7 +4506,7 @@ deployments:
   target: gemini
   value: .agents/skills/writing-skills/anthropic-best-practices.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4074,7 +4515,7 @@ deployments:
   target: gemini
   value: .agents/skills/writing-skills/examples/CLAUDE_MD_TESTING.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4083,7 +4524,7 @@ deployments:
   target: gemini
   value: .agents/skills/writing-skills/graphviz-conventions.dot
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4092,7 +4533,7 @@ deployments:
   target: gemini
   value: .agents/skills/writing-skills/persuasion-principles.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4101,7 +4542,7 @@ deployments:
   target: gemini
   value: .agents/skills/writing-skills/render-graphs.js
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4110,7 +4551,7 @@ deployments:
   target: gemini
   value: .agents/skills/writing-skills/testing-skills-with-subagents.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4119,7 +4560,7 @@ deployments:
   target: gemini
   value: .gemini/hooks/superpowers/hooks/run-hook.cmd
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4128,7 +4569,7 @@ deployments:
   target: gemini
   value: .gemini/hooks/superpowers/hooks/session-start
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4136,35 +4577,44 @@ deployments:
 - kind: uri
   target: mcp
   value: microsoft/playwright-mcp
-  runtime: claude
-  scope: project
+  runtime: gemini
+  scope: user
   owners:
   - .
   active_owner: .
-  content_hash: null
+  content_hash: sha256:b837fbdf7b7acdc95e8286cd2c96e453a987b8da329d0cb0ca6e6fbdd77cda8d
 - kind: uri
   target: mcp
   value: microsoft/playwright-mcp
-  runtime: gemini
-  scope: project
+  runtime: opencode
+  scope: user
   owners:
   - .
   active_owner: .
-  content_hash: null
+  content_hash: sha256:50b85ffe9c625d30d492431072bec79138a63415259470414ed43b2436e77437
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/brainstorming
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/brainstorming/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/brainstorming/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4173,7 +4623,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/brainstorming/scripts/frame-template.html
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4182,7 +4632,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/brainstorming/scripts/helper.js
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4191,7 +4641,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/brainstorming/scripts/server.cjs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4200,7 +4650,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/brainstorming/scripts/start-server.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4209,7 +4659,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/brainstorming/scripts/stop-server.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4218,7 +4668,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/brainstorming/spec-document-reviewer-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4227,7 +4677,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/brainstorming/visual-companion.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4236,16 +4686,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-bugs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/diagnosing-bugs/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/engineering/diagnosing-bugs
+  active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
+  content_hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/diagnosing-bugs/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
@@ -4254,7 +4713,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-bugs/agents/openai.yaml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
@@ -4263,7 +4722,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-bugs/scripts/hitl-loop.template.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/diagnosing-bugs
   active_owner: mattpocock/skills/skills/engineering/diagnosing-bugs
@@ -4272,16 +4731,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/diagnosing-superpowers/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4290,7 +4758,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/prompts/analyst-common.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4299,7 +4767,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/prompts/cost-and-time.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4308,7 +4776,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/prompts/plan-adherence.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4317,7 +4785,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/prompts/quality-evidence.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4326,7 +4794,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/prompts/repeated-work.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4335,7 +4803,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/prompts/request-conflicts.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4344,7 +4812,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/prompts/scrub-audit.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4353,7 +4821,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/prompts/scrub.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4362,7 +4830,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/prompts/similar-session.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4371,7 +4839,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/prompts/skill-timeline.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4380,7 +4848,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/prompts/stumbles.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4389,7 +4857,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/references/context-safety.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4398,7 +4866,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/references/github-issues.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4407,7 +4875,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/references/redaction-policy.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4416,7 +4884,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/references/session-discovery.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4425,7 +4893,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/templates/bundle-README.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4434,7 +4902,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/templates/case.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4443,7 +4911,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/templates/issue.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4452,7 +4920,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/diagnosing-superpowers/templates/report.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4461,16 +4929,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/dispatching-parallel-agents
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/dispatching-parallel-agents/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/dispatching-parallel-agents/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4479,7 +4956,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/doc-coauthoring
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/doc-coauthoring
   active_owner: anthropics/skills/skills/doc-coauthoring
@@ -4488,7 +4965,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/doc-coauthoring/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/doc-coauthoring
   active_owner: anthropics/skills/skills/doc-coauthoring
@@ -4497,16 +4974,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/executing-plans
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/executing-plans/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/executing-plans/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4515,7 +5001,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/executing-plans/scripts/task-done
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4524,7 +5010,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/executing-plans/scripts/task-start
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4533,16 +5019,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/finishing-a-development-branch
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/finishing-a-development-branch/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/finishing-a-development-branch/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4551,7 +5046,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/frontend-design
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/frontend-design
   active_owner: anthropics/skills/skills/frontend-design
@@ -4560,7 +5055,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/frontend-design/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/frontend-design
   active_owner: anthropics/skills/skills/frontend-design
@@ -4569,25 +5064,61 @@ deployments:
   target: opencode
   value: .config/opencode/skills/frontend-design/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/frontend-design
   active_owner: anthropics/skills/skills/frontend-design
   content_hash: sha256:d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/git-worktree-workflow
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/git-worktree-workflow
+  active_owner: ~/.apm/skills/git-worktree-workflow
+  content_hash: null
+- kind: project-relative
+  target: opencode
+  value: .config/opencode/skills/git-worktree-workflow/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/git-worktree-workflow
+  active_owner: ~/.apm/skills/git-worktree-workflow
+  content_hash: sha256:3c27bdbe04461f6984fe2d6894c6fd9ab3f41d33b67634c0efb8db82540f8479
+- kind: project-relative
+  target: opencode
+  value: .config/opencode/skills/git-worktree-workflow/references/setup-and-cleanup.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/git-worktree-workflow
+  active_owner: ~/.apm/skills/git-worktree-workflow
+  content_hash: sha256:dc94cd6485dbfd1feaf73b84c6b5842ccfe520ffd423d5a20f2ff5737510c482
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/grill-with-docs
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/grill-with-docs
   active_owner: mattpocock/skills/skills/engineering/grill-with-docs
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/grill-with-docs/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/engineering/grill-with-docs
+  active_owner: mattpocock/skills/skills/engineering/grill-with-docs
+  content_hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/grill-with-docs/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/grill-with-docs
   active_owner: mattpocock/skills/skills/engineering/grill-with-docs
@@ -4596,16 +5127,43 @@ deployments:
   target: opencode
   value: .config/opencode/skills/grill-with-docs/agents/openai.yaml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/grill-with-docs
   active_owner: mattpocock/skills/skills/engineering/grill-with-docs
   content_hash: sha256:94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/impl-review-loop
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/impl-review-loop
+  active_owner: ~/.apm/skills/impl-review-loop
+  content_hash: null
+- kind: project-relative
+  target: opencode
+  value: .config/opencode/skills/impl-review-loop/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/impl-review-loop
+  active_owner: ~/.apm/skills/impl-review-loop
+  content_hash: sha256:d58747e3bb8b6142dd8dc804f5bc64f9ef983549d26c243dc4dd2c48cbce6793
+- kind: project-relative
+  target: opencode
+  value: .config/opencode/skills/impl-review-loop/references/reviewer-prompt.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/impl-review-loop
+  active_owner: ~/.apm/skills/impl-review-loop
+  content_hash: sha256:6ba1afd4643e80e62cd3b9a6401c6619ada819a7cb92c0b206bb35ce06eedd61
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/mcp-builder
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -4614,7 +5172,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/mcp-builder/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -4623,7 +5181,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/mcp-builder/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -4632,7 +5190,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/mcp-builder/reference/evaluation.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -4641,7 +5199,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/mcp-builder/reference/mcp_best_practices.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -4650,7 +5208,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/mcp-builder/reference/node_mcp_server.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -4659,7 +5217,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/mcp-builder/reference/python_mcp_server.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -4668,7 +5226,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/mcp-builder/scripts/connections.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -4677,7 +5235,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/mcp-builder/scripts/evaluation.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -4686,7 +5244,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/mcp-builder/scripts/example_evaluation.xml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -4695,7 +5253,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/mcp-builder/scripts/requirements.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
@@ -4704,7 +5262,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4713,7 +5271,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4722,7 +5280,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4731,7 +5289,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/forms.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4740,7 +5298,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/reference.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4749,7 +5307,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/scripts/check_bounding_boxes.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4758,7 +5316,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/scripts/check_fillable_fields.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4767,7 +5325,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/scripts/convert_pdf_to_images.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4776,7 +5334,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/scripts/create_validation_image.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4785,7 +5343,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/scripts/extract_form_field_info.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4794,7 +5352,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/scripts/extract_form_structure.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4803,7 +5361,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/scripts/fill_fillable_fields.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
@@ -4812,25 +5370,88 @@ deployments:
   target: opencode
   value: .config/opencode/skills/pdf/scripts/fill_pdf_form_with_annotations.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
   content_hash: sha256:8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/plan-review-loop
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/plan-review-loop
+  active_owner: ~/.apm/skills/plan-review-loop
+  content_hash: null
+- kind: project-relative
+  target: opencode
+  value: .config/opencode/skills/plan-review-loop/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/plan-review-loop
+  active_owner: ~/.apm/skills/plan-review-loop
+  content_hash: sha256:d6ccb28e8887f10776c65dc2d8f227ba99dd68e85bc34beffc0f632faf27e270
+- kind: project-relative
+  target: opencode
+  value: .config/opencode/skills/plan-review-loop/references/reviewer-prompt.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/plan-review-loop
+  active_owner: ~/.apm/skills/plan-review-loop
+  content_hash: sha256:1a4c125c4b435bb4353686b35ca6ff1d021746473506d18e124feea14226ffa9
+- kind: project-relative
+  target: opencode
+  value: .config/opencode/skills/pr-create
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/pr-create
+  active_owner: ~/.apm/skills/pr-create
+  content_hash: null
+- kind: project-relative
+  target: opencode
+  value: .config/opencode/skills/pr-create/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/pr-create
+  active_owner: ~/.apm/skills/pr-create
+  content_hash: sha256:df510a676d10d2dcef2e80c6441ca595814af387b31c6ff9dc1a7c74cf8fd37c
+- kind: project-relative
+  target: opencode
+  value: .config/opencode/skills/pr-create/references/reviewer-prompt.md
+  runtime: null
+  scope: user
+  owners:
+  - ~/.apm/skills/pr-create
+  active_owner: ~/.apm/skills/pr-create
+  content_hash: sha256:5a902184e109e7293008f111d7f10ed08113c6375b6603a3631d51fb754b4de8
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/receiving-code-review
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/receiving-code-review/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/receiving-code-review/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4839,16 +5460,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/requesting-code-review
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/requesting-code-review/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/requesting-code-review/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4857,7 +5487,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/requesting-code-review/code-reviewer.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -4866,16 +5496,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/review-and-refactor
   runtime: null
-  scope: project
+  scope: user
   owners:
   - github/awesome-copilot/skills/review-and-refactor
   active_owner: github/awesome-copilot/skills/review-and-refactor
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/review-and-refactor/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - github/awesome-copilot/skills/review-and-refactor
+  active_owner: github/awesome-copilot/skills/review-and-refactor
+  content_hash: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/review-and-refactor/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - github/awesome-copilot/skills/review-and-refactor
   active_owner: github/awesome-copilot/skills/review-and-refactor
@@ -4884,7 +5523,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4893,7 +5532,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4902,7 +5541,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4911,7 +5550,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/agents/analyzer.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4920,7 +5559,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/agents/comparator.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4929,7 +5568,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/agents/grader.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4938,7 +5577,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/assets/eval_review.html
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4947,7 +5586,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/eval-viewer/generate_review.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4956,7 +5595,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/eval-viewer/viewer.html
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4965,7 +5604,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/references/schemas.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4974,7 +5613,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/scripts/__init__.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4983,7 +5622,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/scripts/aggregate_benchmark.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -4992,7 +5631,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/scripts/generate_report.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -5001,7 +5640,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/scripts/improve_description.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -5010,7 +5649,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/scripts/package_skill.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -5019,7 +5658,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/scripts/quick_validate.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -5028,7 +5667,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/scripts/run_eval.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -5037,7 +5676,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/scripts/run_loop.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -5046,7 +5685,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/skill-creator/scripts/utils.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/skill-creator
   active_owner: anthropics/skills/skills/skill-creator
@@ -5055,16 +5694,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/subagent-driven-development
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/subagent-driven-development/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/subagent-driven-development/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5073,7 +5721,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/subagent-driven-development/implementer-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5082,7 +5730,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/subagent-driven-development/re-review-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5091,7 +5739,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/subagent-driven-development/scripts/review-package
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5100,7 +5748,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/subagent-driven-development/scripts/sdd-workspace
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5109,7 +5757,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/subagent-driven-development/scripts/task-brief
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5118,7 +5766,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/subagent-driven-development/task-reviewer-prompt.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5127,7 +5775,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/systematic-debugging
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5136,16 +5784,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/systematic-debugging/CREATION-LOG.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: sha256:c24733a5b1821bd6bed1fc950261f0b9f4e90097e0bbb96459d8179713730789
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/systematic-debugging/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/systematic-debugging/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5154,7 +5811,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/systematic-debugging/condition-based-waiting-example.ts
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5163,7 +5820,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/systematic-debugging/condition-based-waiting.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5172,7 +5829,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/systematic-debugging/defense-in-depth.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5181,7 +5838,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/systematic-debugging/find-polluter.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5190,7 +5847,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/systematic-debugging/root-cause-tracing.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5199,7 +5856,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/systematic-debugging/test-academic.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5208,7 +5865,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/systematic-debugging/test-pressure-1.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5217,7 +5874,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/systematic-debugging/test-pressure-2.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5226,7 +5883,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/systematic-debugging/test-pressure-3.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5235,16 +5892,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/tdd
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/tdd/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/engineering/tdd
+  active_owner: mattpocock/skills/skills/engineering/tdd
+  content_hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/tdd/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -5253,7 +5919,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/tdd/agents/openai.yaml
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -5262,7 +5928,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/tdd/mocking.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -5271,7 +5937,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/tdd/tests.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - mattpocock/skills/skills/engineering/tdd
   active_owner: mattpocock/skills/skills/engineering/tdd
@@ -5280,16 +5946,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/test-driven-development
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/test-driven-development/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/test-driven-development/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5298,7 +5973,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/test-driven-development/writing-good-tests.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5307,16 +5982,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/use-modern-go
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/use-modern-go/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
+  active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
+  content_hash: sha256:304264c63c5fb4cf3bc22746f1fd8958fc34f69cf1a389f7c7b2182985691bfd
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/use-modern-go/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -5325,7 +6009,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/use-modern-go/scripts/VERSION
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -5334,7 +6018,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/use-modern-go/scripts/run-tool.ps1
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -5343,7 +6027,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/use-modern-go/scripts/run-tool.sh
   runtime: null
-  scope: project
+  scope: user
   owners:
   - jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
   active_owner: jetbrains/go-modern-guidelines/plugin/skills/use-modern-go
@@ -5352,16 +6036,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/using-git-worktrees
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/using-git-worktrees/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/using-git-worktrees/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5370,16 +6063,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/using-superpowers
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/using-superpowers/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/using-superpowers/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5388,7 +6090,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/using-superpowers/references/antigravity-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5397,7 +6099,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/using-superpowers/references/claude-code-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5406,7 +6108,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/using-superpowers/references/codex-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5415,7 +6117,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/using-superpowers/references/gemini-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5424,7 +6126,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/using-superpowers/references/hermes-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5433,7 +6135,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/using-superpowers/references/muse-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5442,7 +6144,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/using-superpowers/references/pi-tools.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5451,16 +6153,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/verification-before-completion
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/verification-before-completion/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/verification-before-completion/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5469,7 +6180,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/webapp-testing
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -5478,7 +6189,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/webapp-testing/LICENSE.txt
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -5487,7 +6198,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/webapp-testing/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -5496,7 +6207,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/webapp-testing/examples/console_logging.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -5505,7 +6216,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/webapp-testing/examples/element_discovery.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -5514,7 +6225,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/webapp-testing/examples/static_html_automation.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -5523,7 +6234,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/webapp-testing/scripts/with_server.py
   runtime: null
-  scope: project
+  scope: user
   owners:
   - anthropics/skills/skills/webapp-testing
   active_owner: anthropics/skills/skills/webapp-testing
@@ -5532,16 +6243,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/writing-plans
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/writing-plans/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/writing-plans/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5550,16 +6270,25 @@ deployments:
   target: opencode
   value: .config/opencode/skills/writing-skills
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .config/opencode/skills/writing-skills/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - obra/superpowers
+  active_owner: obra/superpowers
+  content_hash: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
+- kind: project-relative
+  target: opencode
   value: .config/opencode/skills/writing-skills/SKILL.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5568,7 +6297,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/writing-skills/anthropic-best-practices.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5577,7 +6306,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/writing-skills/examples/CLAUDE_MD_TESTING.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5586,7 +6315,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/writing-skills/graphviz-conventions.dot
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5595,7 +6324,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/writing-skills/persuasion-principles.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5604,7 +6333,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/writing-skills/render-graphs.js
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5613,7 +6342,7 @@ deployments:
   target: opencode
   value: .config/opencode/skills/writing-skills/testing-skills-with-subagents.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - obra/superpowers
   active_owner: obra/superpowers
@@ -5624,7 +6353,7 @@ mcp_configs:
   microsoft/playwright-mcp:
     name: microsoft/playwright-mcp
 mcp_target_servers:
-  claude:
-  - microsoft/playwright-mcp
   gemini:
+  - microsoft/playwright-mcp
+  opencode:
   - microsoft/playwright-mcp
