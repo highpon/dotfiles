@@ -1,4 +1,4 @@
-{{ if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+{{ if and (eq .chezmoi.os "linux") (eq .chezmoi.arch "amd64") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
 #!/bin/sh
 # WSL only: enable the socket that relays the Windows Bitwarden SSH agent.
 # socket hash: {{ include "private_dot_config/systemd/user/bitwarden-ssh-agent-relay.socket" | sha256sum }}

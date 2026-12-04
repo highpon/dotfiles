@@ -14,6 +14,12 @@ fi
 export PATH="$HOME/.local/bin:$PATH"
 eval "$(mise activate zsh)"
 
+{{ if or (eq .chezmoi.os "linux") (and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "arm64")) -}}
+if [[ -d "$HOME/.nix-profile/bin" ]]; then
+  export PATH="$HOME/.nix-profile/bin:$PATH"
+fi
+{{ end }}
+
 autoload -Uz compinit
 compinit
 

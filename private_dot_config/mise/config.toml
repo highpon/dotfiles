@@ -57,7 +57,7 @@ linux-arm64 = { url = "https://storage.googleapis.com/antigravity-public/antigra
 # ~/.config/systemd/user/bitwarden-ssh-agent-relay.socket).
 [tools."github:albertony/npiperelay"]
 version = "1.12.3"
-os = ["linux"]
+os = ["linux/x64"]
 
 [tools."github:albertony/npiperelay".platforms]
 linux-x64 = { asset_pattern = "npiperelay_windows_amd64.exe", bin = "npiperelay.exe" }
