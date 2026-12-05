@@ -4,6 +4,7 @@
 # apm.yml hash: {{ include "dot_apm/apm.yml" | sha256sum }}
 # apm.lock.yaml hash: {{ include "dot_apm/apm.lock.yaml" | sha256sum }}
 # custom skills hash: {{ range glob (joinPath .chezmoi.sourceDir "dot_apm/skills/**/*.md") }}{{ . | include | sha256sum }}{{ end }}
+# custom skill scripts hash: {{ range glob (joinPath .chezmoi.sourceDir "dot_apm/skills/**/*.sh") }}{{ . | include | sha256sum }}{{ end }}
 set -eu
 
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"

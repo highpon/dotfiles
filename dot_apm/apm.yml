@@ -16,6 +16,8 @@ dependencies:
     - path: ~/.apm/skills/pr-create
     # AI のファイル変更作業を .worktrees/<branch> で自動隔離 (事前安全チェック〜.env引継〜並列管理〜後始末まで一貫運用)
     - path: ~/.apm/skills/git-worktree-workflow
+    # リポジトリ・タスク・導入済みツールから最適な形式検証手法 (Z3/モデル検査/MBT・PBT/Policy) を動的選定し CEGIS ループで品質保証
+    - path: ~/.apm/skills/formal-verify
 
     # ── エンジニアリング規律 & ワークフロー (Superpowers) ──
     # ソフトウェア開発ライフサイクル総合フレームワーク (計画、TDD、体系的デバッグ、完了前検証など15スキル)
