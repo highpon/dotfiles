@@ -180,19 +180,24 @@ for Monday mornings JST (with a follow-up pass 45 minutes later so PRs that pass
 `Check downloads` auto-merge promptly) and also runnable manually via
 **Actions → Renovate → Run workflow**.
 
-To let Renovate PRs trigger `Check downloads`, update `.github/workflows/*.yml`,
-and auto-merge cleanly, add a `RENOVATE_TOKEN` repository Actions secret:
+Authentication uses a dedicated private GitHub App installed on `highpon/dotfiles`
+so Renovate mints short-lived installation tokens via `actions/create-github-app-token`,
+triggers `Check downloads` on PRs, updates `.github/workflows/*.yml`, and signs
+commits via the GitHub API (`RENOVATE_PLATFORM_COMMIT=enabled`).
+
+Required GitHub App repository permissions:
+
+- **Contents**, **Pull requests**, **Issues**, **Workflows**: `Read and write`
+- **Checks**, **Commit statuses**, **Metadata**: `Read-only`
+
+Configure the repository variable and secret in GitHub Actions:
 
 ```sh
-gh secret set RENOVATE_TOKEN -R highpon/dotfiles
+gh variable set RENOVATE_APP_ID --body "<app-id>" -R highpon/dotfiles
+gh secret set RENOVATE_APP_PRIVATE_KEY -R highpon/dotfiles < private-key.pem
 ```
 
-Use a Fine-grained PAT scoped to `highpon/dotfiles` with **Contents**,
-**Pull requests**, **Issues**, and **Workflows** (`Read and write`) — or a
-classic PAT with `repo` and `workflow` scopes. Without `RENOVATE_TOKEN`, the
-workflow falls back to `GITHUB_TOKEN`, which cannot trigger `pull_request`
-checks or modify workflow files. If the hosted Mend Renovate GitHub App is still
-installed on this repository, disable or uninstall it so it does not run in
-parallel with the workflow.
+If the hosted Mend Renovate GitHub App is still installed on this repository,
+disable or uninstall it so it does not run in parallel with the workflow.
 
 Files listed in `.chezmoiignore` (such as this README) are not copied into `$HOME`.
