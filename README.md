@@ -172,4 +172,27 @@ chezmoi update  # git pull + apply
 Edit files in the source directory (`chezmoi cd`), or run `chezmoi edit <file>`,
 then run `chezmoi apply`.
 
+### Renovate (GitHub Actions)
+
+Dependencies (`mise` tools, `.chezmoiexternal.toml.tmpl`, and GitHub Actions) are
+updated by self-hosted Renovate via `.github/workflows/renovate.yml`, scheduled
+for Monday mornings JST (with a follow-up pass 45 minutes later so PRs that pass
+`Check downloads` auto-merge promptly) and also runnable manually via
+**Actions → Renovate → Run workflow**.
+
+To let Renovate PRs trigger `Check downloads`, update `.github/workflows/*.yml`,
+and auto-merge cleanly, add a `RENOVATE_TOKEN` repository Actions secret:
+
+```sh
+gh secret set RENOVATE_TOKEN -R highpon/dotfiles
+```
+
+Use a Fine-grained PAT scoped to `highpon/dotfiles` with **Contents**,
+**Pull requests**, **Issues**, and **Workflows** (`Read and write`) — or a
+classic PAT with `repo` and `workflow` scopes. Without `RENOVATE_TOKEN`, the
+workflow falls back to `GITHUB_TOKEN`, which cannot trigger `pull_request`
+checks or modify workflow files. If the hosted Mend Renovate GitHub App is still
+installed on this repository, disable or uninstall it so it does not run in
+parallel with the workflow.
+
 Files listed in `.chezmoiignore` (such as this README) are not copied into `$HOME`.
