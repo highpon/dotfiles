@@ -173,3 +173,10 @@ Edit files in the source directory (`chezmoi cd`), or run `chezmoi edit <file>`,
 then run `chezmoi apply`.
 
 Files listed in `.chezmoiignore` (such as this README) are not copied into `$HOME`.
+
+## CI
+
+GitHub Actions checks pinned tool and external-file downloads on Linux and macOS,
+including x64 and arm64. It also renders the chezmoi shell templates on Linux and
+macOS for ShellCheck, lints workflow files with Actionlint, and scans repository
+history for accidentally committed secrets.
