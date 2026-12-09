@@ -20,3 +20,33 @@ type = "file"
 url = "https://aur.archlinux.org/cgit/aur.git/plain/antigravity.png?h=antigravity&id=b103891712f15ad946529a940f791ad72e6cad26"
 checksum.sha256 = "b27f0e4a6f14f491ba31bb24533a1f43c677362b12a0744a53fdd09d7c785317"
 {{- end }}
+{{- $gwscliPlatform := "" -}}
+{{- if and (eq .chezmoi.os "linux") (eq .chezmoi.arch "amd64") -}}
+{{-   $gwscliPlatform = "linux" -}}
+{{- else if and (eq .chezmoi.os "linux") (eq .chezmoi.arch "arm64") -}}
+{{-   $gwscliPlatform = "linux_arm64" -}}
+{{- else if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "arm64") -}}
+{{-   $gwscliPlatform = "macos_silicon" -}}
+{{- else if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") -}}
+{{-   $gwscliPlatform = "macos_intel" -}}
+{{- end -}}
+{{- if $gwscliPlatform }}
+
+# Google Workspace CLI (https://developers.google.com/workspace/guides/workspace-cli).
+# Distributed at unversioned URLs, so refresh weekly on `chezmoi apply` / `chezmoi update`.
+[".local/bin/gwscli"]
+type = "file"
+url = "https://dl.google.com/workspace-cli/{{ $gwscliPlatform }}/gwscli"
+executable = true
+refreshPeriod = "168h"
+
+[".gwscli/README.md"]
+type = "file"
+url = "https://dl.google.com/workspace-cli/README.md"
+refreshPeriod = "168h"
+
+[".gwscli/NOTICES.txt"]
+type = "file"
+url = "https://dl.google.com/workspace-cli/NOTICES.txt"
+refreshPeriod = "168h"
+{{- end }}
