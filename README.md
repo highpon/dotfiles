@@ -69,6 +69,8 @@ The same config works on Linux and macOS (x64 and arm64). Tools that ship a
 different release file per platform, like Orca, set `asset_pattern` for each one under
 `[tools."github:<owner>/<repo>".platforms]`. sheldon has no Intel Mac binary,
 so on an Intel Mac it has to be installed separately (e.g. `brew install sheldon`).
+`eza` does not ship macOS release binaries, so it is installed by mise on Linux and
+by Homebrew (`packages/Brewfile`) on macOS.
 
 To add a tool, add it to `private_dot_config/mise/config.toml` and run
 `chezmoi apply`. Tools that mise has no short name for can use the aqua

@@ -5,6 +5,9 @@ brew "git"
 # sheldon has no Intel Mac binary for mise to install.
 brew "sheldon" if Hardware::CPU.intel?
 
+# eza does not publish macOS release binaries for mise's aqua backend.
+brew "eza"
+
 # Use the Homebrew cask, not the App Store build: the SSH agent socket
 # is then at ~/.bitwarden-ssh-agent.sock, the same path as on Linux.
 cask "antigravity"

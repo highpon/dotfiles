@@ -1,4 +1,5 @@
 # Arch Linux packages the dotfiles depend on (installed with pacman --needed).
+base-devel
 chezmoi
 curl
 git
