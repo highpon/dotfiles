@@ -113,6 +113,16 @@ major updates get their own PR. Run `chezmoi update` to pull and install them.
     `apm install -g <package>` in your terminal, sync changes back to `dot_apm/`
     (or re-run `apm lock`), and run `chezmoi apply`. To refresh pinned versions,
     run `apm update -g` and update `dot_apm/apm.lock.yaml`.
+- **Google Workspace CLI (`gwscli`)** is downloaded directly from Google via
+  `.chezmoiexternal.toml.tmpl` into `~/.local/bin/gwscli` (with `README.md` and
+  `NOTICES.txt` in `~/.gwscli/`). Because Google serves unversioned release URLs,
+  chezmoi refreshes it weekly (`refreshPeriod = "168h"`); run `chezmoi apply -R`
+  to pull an update immediately. Whenever `gwscli` is installed or updated,
+  `run_after_sync-gwscli-skills.sh` automatically syncs its packaged agent skills
+  into `~/.agents/skills` and `~/.config/opencode/skills` without touching
+  APM-managed skills. OAuth clients and tokens are not managed in this repo;
+  authenticate manually after setup with `gwscli auth setup` and `gwscli auth login`
+  (see `~/.gwscli/README.md`).
 
 ### 6. Ghostty and fonts
 
