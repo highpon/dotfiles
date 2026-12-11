@@ -94,6 +94,24 @@ else
   bindkey '^r' fzf-select-history
 fi
 
+if (( $+commands[bat] )); then
+  alias cat="bat"
+  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+  export MANROFFOPT="-c"
+fi
+
+if (( $+commands[eza] )); then
+  alias ls="eza --icons=auto"
+  alias ll="eza -la --git --icons=auto"
+  alias la="eza -a --icons=auto"
+  alias lt="eza --tree --level=2 --icons=auto"
+fi
+
+if (( $+commands[nvim] )); then
+  alias vi="nvim"
+  alias vim="nvim"
+fi
+
 alias k="kubectl"
 if (( $+commands[kubectl] )); then
   if (( $+functions[zsh-defer] )); then
