@@ -6,11 +6,9 @@
     ":prHourlyLimitNone",
     ":dependencyDashboard"
   ],
-  "schedule": [
-    "before 9am on monday"
-  ],
   "timezone": "Asia/Tokyo",
   "ignoreTests": false,
+  "platformAutomerge": true,
   "packageRules": [
     {
       "matchManagers": [

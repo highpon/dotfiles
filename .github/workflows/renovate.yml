@@ -1,0 +1,60 @@
+# Run self-hosted Renovate on a weekly schedule (and on-demand via workflow_dispatch)
+# using a dedicated GitHub App (`RENOVATE_APP_ID` repository variable and
+# `RENOVATE_APP_PRIVATE_KEY` repository secret). Short-lived installation tokens
+# trigger `Check downloads`, allow workflow file updates, and produce verified commits.
+name: Renovate
+
+on:
+  schedule:
+    # Monday 08:07 JST (Sunday 23:07 UTC) — open/update dependency PRs.
+    # Offset from :00 to avoid GitHub Actions top-of-hour cron delays.
+    - cron: '7 23 * * 0'
+    # Monday 08:52 JST (Sunday 23:52 UTC) — follow-up pass to auto-merge PRs
+    # after Check downloads completes.
+    - cron: '52 23 * * 0'
+  workflow_dispatch:
+    inputs:
+      logLevel:
+        description: Renovate log level
+        type: choice
+        default: info
+        options:
+          - info
+          - debug
+      dryRun:
+        description: Dry run mode (none for a normal run)
+        type: choice
+        default: none
+        options:
+          - none
+          - lookup
+          - full
+
+permissions: {}
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.RENOVATE_APP_ID }}
+          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+
+      - name: Self-hosted Renovate
+        uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+        env:
+          LOG_LEVEL: ${{ inputs.logLevel || 'info' }}
+          RENOVATE_PLATFORM: github
+          RENOVATE_PLATFORM_COMMIT: enabled
+          RENOVATE_AUTODISCOVER: 'false'
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_DRY_RUN: ${{ inputs.dryRun != '' && inputs.dryRun != 'none' && inputs.dryRun || '' }}
