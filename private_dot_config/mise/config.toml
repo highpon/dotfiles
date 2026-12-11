@@ -14,6 +14,7 @@
 apm = "0.39.4"
 atuin = "18.27.0"
 bat = "0.27.0"
+cloudflare-cf = "1.1.0"
 delta = "0.23.0"
 # eza does not ship macOS release binaries; macOS installs it via Homebrew (packages/Brewfile).
 eza = { version = "0.23.5", os = ["linux"] }
