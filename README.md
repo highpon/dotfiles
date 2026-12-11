@@ -138,15 +138,18 @@ major updates get their own PR. Run `chezmoi update` to pull and install them.
   cask on macOS; the Linux binary is `zeditor`). Its settings are in
   `~/.config/zed/settings.json` on both OSes.
 - **VS Code** is installed from `packages/`: `visual-studio-code-bin` from the
-  AUR on Arch (the Microsoft build, so the official extension marketplace
-  works) and the `visual-studio-code` cask on macOS.
+  AUR on native Arch Linux (the Microsoft build, so the official extension
+  marketplace works) and the `visual-studio-code` cask on macOS. On WSL,
+  `visual-studio-code-bin` is skipped and the Windows VS Code CLI is linked into
+  `~/.local/bin/code` when installed on Windows.
 - VS Code's `settings.json` lives in `~/.config/Code/User` on Linux and
   `~/Library/Application Support/Code/User` on macOS. Both are rendered from one
   shared template, `.chezmoitemplates/vscode-settings.json`; edit that file.
 - Extensions are listed in `packages/vscode-extensions.txt`.
   `run_onchange_after_install-vscode-extensions.sh` installs them with
-  `code --install-extension` whenever the list changes. Extensions removed from
-  the list are not uninstalled.
+  `code --install-extension` whenever the list changes (skipped cleanly if
+  `code` — or Windows VS Code on WSL — is not installed). Extensions removed
+  from the list are not uninstalled.
 
 ### 8. SSH key (Bitwarden) and commit signing
 

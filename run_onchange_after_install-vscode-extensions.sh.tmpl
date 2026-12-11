@@ -4,12 +4,24 @@
 # vscode-extensions.txt hash: {{ include "packages/vscode-extensions.txt" | sha256sum }}
 set -eu
 
-if ! command -v code >/dev/null 2>&1; then
+PATH="$HOME/.local/bin:$PATH"
+code_bin="$(command -v code 2>/dev/null || true)"
+if [ -z "$code_bin" ]; then
   echo "install-vscode-extensions: code not found; skipping" >&2
   exit 0
 fi
+{{ if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+# On WSL, only invoke Windows VS Code (or Remote-WSL CLI) to avoid the Linux VS Code WSL warning prompt.
+case "$(readlink -f "$code_bin" 2>/dev/null || printf '%s' "$code_bin")" in
+  /mnt/*|*/.vscode-server/*) ;;
+  *)
+    echo "install-vscode-extensions: Windows VS Code not found on WSL (skipping Linux $code_bin)" >&2
+    exit 0
+    ;;
+esac
+{{ end -}}
 grep -vE '^\s*(#|$)' <<'EXTENSIONS' | while read -r ext; do
 {{ include "packages/vscode-extensions.txt" }}
 EXTENSIONS
-  code --install-extension "$ext"
+  "$code_bin" --install-extension "$ext" </dev/null
 done
