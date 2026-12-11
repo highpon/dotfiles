@@ -94,6 +94,10 @@ else
   bindkey '^r' fzf-select-history
 fi
 
+if (( $+commands[bat] )); then
+  alias cat="bat"
+fi
+
 alias k="kubectl"
 if (( $+commands[kubectl] )); then
   if (( $+functions[zsh-defer] )); then
