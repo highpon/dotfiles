@@ -26,6 +26,7 @@ fi
 
 # Link selected Windows editor CLIs into ~/.local/bin (works with appendWindowsPath = false)
 mkdir -p "$HOME/.local/bin"
+win_code=""
 if [ -x /mnt/c/Windows/System32/cmd.exe ] && command -v wslpath >/dev/null 2>&1; then
   win_home="$(cd /mnt/c && /mnt/c/Windows/System32/cmd.exe /c "echo %USERPROFILE%" 2>/dev/null | tr -d '\r\n' || true)"
   if [ -n "$win_home" ]; then
@@ -34,7 +35,19 @@ if [ -x /mnt/c/Windows/System32/cmd.exe ] && command -v wslpath >/dev/null 2>&1;
       ln -sfn "$wsl_win_home/AppData/Local/Programs/Zed/bin/zed" "$HOME/.local/bin/zed"
       echo "wsl: linked ~/.local/bin/zed"
     fi
+    if [ -n "$wsl_win_home" ] && [ -x "$wsl_win_home/AppData/Local/Programs/Microsoft VS Code/bin/code" ]; then
+      win_code="$wsl_win_home/AppData/Local/Programs/Microsoft VS Code/bin/code"
+    fi
   fi
+fi
+if [ -z "$win_code" ] && [ -x "/mnt/c/Program Files/Microsoft VS Code/bin/code" ]; then
+  win_code="/mnt/c/Program Files/Microsoft VS Code/bin/code"
+fi
+if [ -n "$win_code" ]; then
+  ln -sfn "$win_code" "$HOME/.local/bin/code"
+  echo "wsl: linked ~/.local/bin/code"
+elif [ -L "$HOME/.local/bin/code" ] && [ ! -e "$HOME/.local/bin/code" ]; then
+  rm -f "$HOME/.local/bin/code"
 fi
 if [ -x "/mnt/c/Program Files/Microsoft VS Code Insiders/bin/code-insiders" ]; then
   ln -sfn "/mnt/c/Program Files/Microsoft VS Code Insiders/bin/code-insiders" "$HOME/.local/bin/code-insiders"

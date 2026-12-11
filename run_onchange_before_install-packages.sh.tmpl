@@ -19,7 +19,9 @@ if [ -n "$missing" ]; then
   sudo pacman -S --needed --noconfirm $missing
 fi
 
-missing_aur=$(pacman -T $(grep -vE '^\s*(#|$)' <<'PACKAGES'
+{{- $isWSL := (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+# On WSL, skip Linux VS Code (visual-studio-code-bin) and use Windows VS Code instead.
+missing_aur=$(pacman -T $(grep -vE '^\s*(#|$){{ if $isWSL }}|^visual-studio-code-bin${{ end }}' <<'PACKAGES' || true
 {{ include "packages/aur.txt" }}
 PACKAGES
 ) || true)
