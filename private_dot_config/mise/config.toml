@@ -63,7 +63,7 @@ macos-arm64 = { asset_pattern = "Orca-{{ version }}-arm64-mac.zip", bin_path = "
 # shadow anything. The app is started from its desktop entry.
 # renovate: datasource=custom.antigravity depName=antigravity
 [tools."http:antigravity"]
-version = "2.40.0-5902526466359296"
+version = "2.42.0-6194469217894400"
 os = ["linux"]
 strip_components = 1
 bin_path = "bin"
