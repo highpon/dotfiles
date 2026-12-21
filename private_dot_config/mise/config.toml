@@ -11,7 +11,7 @@
 "aqua:rossmacarthur/sheldon" = "0.8.6"
 "aqua:tailscale/tailscale" = "1.106.6"
 "npm:@earendil-works/pi-coding-agent" = "1.10.0"
-apm = "0.42.0"
+apm = "1.0.0"
 atuin = "18.28.0"
 bat = "0.27.0"
 cloudflare-cf = "1.1.0"
